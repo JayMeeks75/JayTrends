@@ -1,0 +1,2 @@
+[console_scripts]
+trend = trending_agent.cli:main

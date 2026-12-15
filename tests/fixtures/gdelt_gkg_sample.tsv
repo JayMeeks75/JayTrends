@@ -1,0 +1,4 @@
+20261127220000-0	20261127220000	1	example.com	https://example.com/a1				ECON_STOCKMARKET,120;TAX_FNCACT_CEO,40;TECH_AI,10		1#United States#US#US##38#-97#US#10		jensen huang,30;sam altman,80		nvidia,25;openai,90	-1.25,2.1,3.35,5.45,20.1,0,512								Jensen Huang,30;Nvidia,25;Wall Street,140			<PAGE_TITLE>Nvidia shares jump on AI demand</PAGE_TITLE>
+20261127220000-1	20261127220000	1	beispiel.de	https://beispiel.de/b2				ENV_CLIMATECHANGE,10		1#Germany#GM#GM##51#9#GM#5				european union,12	2.0,3,1,4,10,0,300								European Union,12			
+20261127220000-2	20261127220000	1	noname.com	https://noname.com/c3				WB_123,1							0,0,0,0,0,0,10											
+broken	line

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uncle Jay Knows · Content</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f6f6f3;--panel:#fff;--ink:#18181b;--mute:#6b6b73;--line:#e5e4df;--chip:#efeee8;--accent:#d9480f;
+--good:#2b8a3e;--bad:#c92a2a;--warn:#e67700;--blue:#1971c2}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--panel:#1b1b1f;--ink:#ececf1;--mute:#9b9ba5;--line:#2b2b31;
+--chip:#25252b;--accent:#ff8a4c;--good:#51cf66;--bad:#ff6b6b;--warn:#ffa94d;--blue:#4dabf7}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);
+font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit;text-underline-offset:2px}a:hover{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1400px;margin:0 auto;padding:10px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:17px}.logo span{color:var(--accent)}.grow{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 11px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.good{border-color:var(--good);color:var(--good)}.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:wait}
+select,input{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+main{max-width:1400px;margin:0 auto;padding:16px 18px 60px;display:grid;grid-template-columns:360px 1fr;gap:16px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.list{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card .t{font-weight:600}.card .m{font-size:12px;color:var(--mute)}
+.st{display:inline-block;border-radius:20px;padding:0 8px;font-size:12px;background:var(--chip)}
+.st.draft{color:var(--blue)}.st.needs_fix{color:var(--warn)}.st.approved{color:var(--good)}
+.st.published{background:var(--good);color:#fff}.st.rejected{color:var(--mute)}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:300px}
+.pane h2{margin:0 0 6px;font-size:18px}.muted{color:var(--mute)}
+textarea{width:100%;min-height:320px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;
+font:13px/1.5 ui-monospace,Consolas,monospace}
+#title{width:100%;font-weight:600;margin:6px 0}
+.checks div{margin:2px 0}.error{color:var(--bad)}.warn{color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.prev{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre-wrap;
+font-size:13px}.prev .n{font-size:11px;color:var(--mute)}
+ol.src{padding-left:22px;font-size:13px}.empty{color:var(--mute);padding:20px}
+#toast{position:fixed;bottom:16px;right:16px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;
+display:none;max-width:420px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo">Trending<span>Agent</span> · Content</div>
+  <input type="date" id="day">
+  <select id="status"><option value="">All statuses</option><option>draft</option><option>needs_fix</option>
+    <option>approved</option><option>published</option><option>rejected</option></select>
+  <div class="grow"></div>
+  <button class="btn" id="make" title="Draft content for today's best trends">✎ Make drafts</button>
+  <a class="btn" href="/dashboard">Dashboard</a>
+  <a class="btn" href="/reports/latest" target="_blank">Report</a>
+</div></header>
+<main>
+  <section class="list" id="list"><div class="empty">Loading…</div></section>
+  <section class="pane" id="pane"><div class="empty">Pick a draft on the left.</div></section>
+</main>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let items=[],cur=null;
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",4000)}
+async function api(path,opts={}){const r=await fetch(path,{headers:{"Content-Type":"application/json"},...opts});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||r.statusText);return j}
+async function load(){
+  const q=new URLSearchParams();if($("#day").value)q.set("day",$("#day").value);if($("#status").value)q.set("status",$("#status").value);
+  items=await api("/api/content?"+q);
+  $("#list").innerHTML=items.length?items.map(i=>`<div class="card${cur&&cur.id===i.id?" on":""}" data-id="${esc(i.id)}">
+    <div class="t">${esc(i.title||i.id)}</div>
+    <div class="m">${esc(i.label)} · ${esc(i.format)} · <span class="st ${esc(i.status)}">${esc(i.status)}</span> · ${esc(i.day)}</div>
+    ${(i.checks||[]).filter(c=>c.level==="error").map(c=>`<div class="m error">${esc(c.msg)}</div>`).join("")}</div>`).join("")
+    :`<div class="empty">No drafts${$("#day").value?" for this day":""}. Click “Make drafts”, or run <code>trend content</code>.</div>`;
+  document.querySelectorAll(".card").forEach(c=>c.onclick=()=>open(c.dataset.id));
+}
+async function open(id){
+  cur=await api("/api/content/"+encodeURIComponent(id));
+  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("on",c.dataset.id===id));
+  const locked=cur.status==="published";
+  const checks=(cur.checks||[]).map(c=>`<div class="${esc(c.level)}">${esc(c.level)} · ${esc(c.check)}: ${esc(c.msg)}</div>`).join("")||'<div class="muted">All checks passed.</div>';
+  const prev=Object.entries(cur.previews||{}).map(([ch,t])=>`<h3>${esc(ch)}</h3>`+t.map((x,i)=>`<div class="prev"><div class="n">${i+1}/${t.length} · ${x.length} chars</div>${esc(x)}</div>`).join("")).join("");
+  const src=(cur.pack.headlines||[]).map(h=>`<li value="${h.n}"><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a> <span class="muted">— ${esc(h.source)}</span></li>`).join("");
+  const refs=Object.entries(cur.publish_refs||{}).map(([ch,r])=>`<div>📣 ${esc(ch)}: ${r.url?`<a href="${esc(r.url)}" target="_blank">${esc(r.url)}</a>`:"posted"}${r.partial?" (partial)":""}</div>`).join("");
+  $("#pane").innerHTML=`<h2>${esc(cur.label)} · ${esc(cur.format)} <span class="st ${esc(cur.status)}">${esc(cur.status)}</span></h2>
+    <div class="muted">${esc(cur.id)} · angle ${esc(cur.angle)} · written by ${esc(cur.method)}${cur.model?" ("+esc(cur.model)+")":""}</div>
+    ${refs}
+    <input id="title" value="${esc(cur.title)}" ${locked?"disabled":""}>
+    <textarea id="body" ${locked?"disabled":""}>${esc(cur.body)}</textarea>
+    <div class="muted">Keep the [n] markers: they become links to the sources below.${cur.format==="thread"?" One post per block, split by a line with ---.":""}</div>
+    <div class="row">${locked?"":`<button class="btn" id="save">Save</button>
+      <button class="btn good" id="approve">Approve</button>
+      <button class="btn bad" id="reject">Reject</button>`}</div>
+    <h3>Checks</h3><div class="checks">${checks}</div>
+    ${prev?`<h3 class="muted">What each channel gets</h3>${prev}`:""}
+    <h3>Sources</h3><ol class="src">${src||"<li>none</li>"}</ol>
+    <p class="muted">Publishing runs from the terminal: <code>trend content publish ${esc(cur.id)}</code></p>`;
+  if(locked)return;
+  $("#save").onclick=()=>act(()=>api("/api/content/"+encodeURIComponent(cur.id),{method:"PUT",body:JSON.stringify({title:$("#title").value,body:$("#body").value})}),"Saved and re-checked");
+  $("#approve").onclick=async()=>{const dirty=$("#title").value!==cur.title||$("#body").value!==cur.body;
+    if(dirty)await api("/api/content/"+encodeURIComponent(cur.id),{method:"PUT",body:JSON.stringify({title:$("#title").value,body:$("#body").value})});
+    act(()=>setStatus("approved"),"Approved")};
+  $("#reject").onclick=()=>act(()=>setStatus("rejected"),"Rejected");
+}
+async function setStatus(s){try{return await api(`/api/content/${encodeURIComponent(cur.id)}/status`,{method:"POST",body:JSON.stringify({status:s})})}
+  catch(e){if(s==="approved"&&confirm(e.message+"\n\nApprove anyway?"))return api(`/api/content/${encodeURIComponent(cur.id)}/status`,{method:"POST",body:JSON.stringify({status:s,force:true})});throw e}}
+async function act(fn,msg){try{await fn();toast(msg);const id=cur.id;await load();await open(id)}catch(e){toast(e.message)}}
+$("#make").onclick=async()=>{const b=$("#make");b.disabled=true;b.textContent="Drafting… (can take minutes with a local LLM)";
+  try{const r=await api("/api/content/make",{method:"POST",body:"{}"});
+    toast(`${r.made.length} drafted, ${r.kept.length} already there${r.llm?"":" · no LLM: skeleton drafts"}${r.skipped.length?" · skipped "+r.skipped.length:""}`);
+    $("#day").value=r.day;await load()}catch(e){toast(e.message)}finally{b.disabled=false;b.textContent="✎ Make drafts"}};
+$("#day").onchange=load;$("#status").onchange=load;
+load().catch(e=>{$("#list").innerHTML=`<div class="empty">${esc(e.message)}</div>`});
+</script>
+</body>
+</html>

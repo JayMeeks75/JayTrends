@@ -1,0 +1,6 @@
+{
+  "101": {"id": 101, "type": "story", "by": "alice", "title": "Show HN: A tiny vector database in Rust", "url": "https://github.com/alice/tinyvec", "score": 312, "descendants": 88, "time": 1764252000},
+  "102": {"id": 102, "type": "story", "by": "bob", "title": "Ask HN: What are you building?", "text": "Curious what people work on.", "score": 95, "descendants": 140, "time": 1764255600},
+  "103": {"id": 103, "type": "job", "by": "acme", "title": "Acme (YC W25) is hiring", "url": "https://acme.dev/jobs", "time": 1764259200},
+  "104": {"id": 104, "type": "story", "dead": true, "title": "spam", "time": 1764259200}
+}

@@ -1,0 +1,173 @@
+# config/blocklist.yaml
+# Spam terms and entities to ignore.
+#
+# drop_signals : a signal whose title/text matches any of these is thrown away (spam, scams).
+#                Plain text = case-insensitive phrase; "re:<regex>" = regular expression.
+# domains      : signals linking to these domains are thrown away.
+# ignore_terms : never counted as a trend term (too generic, or names of the sources themselves).
+#                Matched after canonicalization (lowercase, punctuation removed).
+# strip_text   : boilerplate removed from text before extraction.
+
+drop_signals:
+  - free followers
+  - free robux
+  - free v-bucks
+  - crypto giveaway
+  - airdrop claim
+  - claim your airdrop
+  - send 1 btc
+  - double your bitcoin
+  - onlyfans leak
+  - hot singles
+  - work from home and earn
+  - "re:\\b(viagra|cialis)\\b"
+  - "re:\\bwhatsapp\\s*\\+?\\d{6,}"
+  - "re:\\b(dm|telegram)\\s+me\\s+for\\b"
+
+domains:
+  - bit.ly/free
+  - linktr.ee
+
+ignore_terms:
+  # generic news words
+  - news
+  - breaking news
+  - latest news
+  - top stories
+  - live updates
+  - update
+  - updates
+  - report
+  - video
+  - videos
+  - photo
+  - photos
+  - watch
+  - opinion
+  - analysis
+  - review
+  - podcast
+  - newsletter
+  - today
+  - yesterday
+  - tomorrow
+  - this week
+  - last week
+  - year
+  - years
+  - people
+  - time
+  - day
+  - week
+  - month
+  - world
+  - thing
+  - things
+  - way
+  - lot
+  - part
+  - number
+  - new
+  - first
+  - one
+  - two
+  - three
+  # weekdays / months
+  - monday
+  - tuesday
+  - wednesday
+  - thursday
+  - friday
+  - saturday
+  - sunday
+  - january
+  - february
+  - march
+  - april
+  - may
+  - june
+  - july
+  - august
+  - september
+  - october
+  - november
+  - december
+  # the sources themselves (always "mentioned" by their own feeds)
+  - reddit
+  - hacker news
+  - show hn
+  - ask hn
+  - wikipedia
+  - bbc
+  - bbc news
+  - cnn
+  - npr
+  - reuters
+  - ap
+  - associated press
+  - the guardian
+  - guardian
+  - new york times
+  - nyt
+  - the new york times
+  - washington post
+  - wall street journal
+  - wsj
+  - techcrunch
+  - the verge
+  - ars technica
+  - wired
+  - engadget
+  - cnet
+  - zdnet
+  - google news
+  - fox news
+  - cbs news
+  - abc news
+  - al jazeera
+  - sky news
+  - yahoo finance
+  - marketwatch
+  - bloomberg
+  - cnbc
+  # company-form suffixes (FDA recalls, Federal Register and app charts name "Acme LLC")
+  - llc
+  - l l c
+  - inc
+  - incorporated
+  - ltd
+  - limited
+  - corp
+  - corporation
+  - co
+  - company
+  - plc
+  - llp
+  - lp
+  - gmbh
+  - pty ltd
+  # publication types and boilerplate from PubMed / OpenAlex / Federal Register records
+  - journal article
+  - observational study
+  - systematic review
+  - meta analysis
+  - randomized controlled trial
+  - clinical trial
+  - case reports
+  - review article
+  - research article
+  - conference paper
+  - preprint
+  - notice
+  - proposed rule
+  - final rule
+  - rule
+
+strip_text:
+  - "re:The post .{1,200} appeared first on .{1,100}\\.?"
+  - "re:Continue reading\\.?\\.?\\.?"
+  - "re:Read more\\.?\\.?\\.?"
+  - "re:\\[\\s*(link|comments)\\s*\\]"
+  - "re:submitted by\\s+/u/\\S+"
+  - "re:Comments$"
+  - "re:CELEX:\\S+?:\\s*"                       # EUR-Lex document numbers

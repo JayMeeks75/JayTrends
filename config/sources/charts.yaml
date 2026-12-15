@@ -1,0 +1,120 @@
+# config/sources/charts.yaml
+# Rankings: apps, music, podcasts, books, games, streaming.
+# Chart entries are topics in themselves, so title_is_term is on and ids are per day.
+
+# Apple App Store / Music / Podcasts / Books (Apple Marketing Tools RSS, no key)
+- id: apple_charts
+  type: apple_charts
+  tier: FEED
+  title_is_term: true
+  dedupe: id
+  schedule: "daily 09:30"
+  rate_limit: { per_second: 2 }
+  params:
+    countries: [us, gb]
+    limit: 50
+    charts:
+      - apps/top-free/apps
+      - apps/top-paid/apps
+      - music/most-played/songs
+      - podcasts/top/podcasts
+      - books/top-free/books
+
+# Steam: SteamSpy 2-week top + Steam's most played (no key)
+- id: steam_games
+  type: steam
+  tier: FREE-API
+  title_is_term: true
+  dedupe: id
+  schedule: "daily 09:00"
+  rate_limit: { per_second: 1 }         # SteamSpy: 1 request/second
+  lang: en
+  params:
+    lists: [top100in2weeks, most_played]
+    limit: 50
+    lookup_names: 25
+
+# Netflix global Top 10, weekly (public TSV, updated Tuesdays)
+- id: netflix_top10
+  type: csv
+  tier: FEED
+  title_is_term: true
+  dedupe: id
+  schedule: "daily 12:00"
+  timeout: 120
+  url: https://www.netflix.com/tudum/top10/data/all-weeks-global.tsv
+  lang: en
+  params:
+    latest_by: week
+    mapping:
+      native_id: "{week}:{category}:{show_title}:{season_title}"
+      title: show_title
+      text: "{category} · {season_title}"
+      published_at: week
+      metrics.views: weekly_views
+      metrics.rank: weekly_rank
+      metrics.weeks: cumulative_weeks_in_top_10
+
+# Open Library trending books today (no key)
+- id: openlibrary_trending
+  type: json_api
+  tier: FREE-API
+  title_is_term: true
+  dedupe: id
+  schedule: "daily 10:30"
+  rate_limit: { per_second: 1 }
+  url: https://openlibrary.org/trending/daily.json
+  lang: en
+  params:
+    query: { limit: 50 }
+    items_path: "$.works"
+    id_per: day
+    url_template: "https://openlibrary.org{key}"
+    mapping:
+      native_id: "$.key"
+      title: "$.title"
+      text: "$.author_name[0]"
+      metrics.rank: "@rank"
+
+# TMDB trending movies + TV (free key: themoviedb.org/settings/api)
+- id: tmdb_trending
+  type: json_api
+  tier: FREE-API
+  title_is_term: true
+  dedupe: id
+  schedule: "every 6h"
+  auth_env: [TMDB_API_KEY]
+  rate_limit: { per_second: 2 }
+  url: https://api.themoviedb.org/3/trending/all/day
+  params:
+    query: { api_key: "${TMDB_API_KEY}" }
+    items_path: "$.results"
+    id_per: day
+    title_template: "{title}{name}"     # movies have "title", TV shows have "name"
+    url_template: "https://www.themoviedb.org/{media_type}/{id}"
+    mapping:
+      native_id: "$.id"
+      title: "$.title"
+      text: "$.overview"
+      metrics.score: "$.popularity"
+      metrics.rank: "@rank"
+
+# Deezer global top tracks (no key; replaces Last.fm, which now needs a paid Pro subscription)
+- id: deezer_top_tracks
+  type: json_api
+  tier: FREE-API
+  dedupe: id
+  schedule: "daily 11:00"
+  rate_limit: { per_second: 2 }
+  url: https://api.deezer.com/chart/0/tracks
+  params:
+    query: { limit: 50 }
+    items_path: "$.data"
+    id_per: day
+    mapping:
+      native_id: "$.id"
+      title: "$.title"
+      text: "$.artist.name"
+      url: "$.link"
+      metrics.score: "$.rank"
+      metrics.rank: "@rank"

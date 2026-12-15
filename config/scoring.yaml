@@ -1,0 +1,97 @@
+# config/scoring.yaml
+# How trends are detected and scored. Anything left out uses the default shown here.
+# z_min, min_count, new_term_min_sources and baseline_buckets live in settings.yaml (thresholds).
+#
+#   score = 100 * sigmoid( k * (x - mid) )
+#   x     = 0.30*z + 0.20*velocity + 0.25*cross_source + 0.10*engagement
+#         + 0.10*novelty + 0.05*source_quality - 0.20*spam_penalty
+# Every term in x is scaled to 0..1 first.
+
+weights:
+  z: 0.30                  # how far above its normal level (robust z-score)
+  velocity: 0.20           # how fast it is climbing right now
+  cross_source: 0.25       # distinct source categories that show it (news, social, search ...)
+  engagement: 0.10         # likes/upvotes/views, as a percentile within each source
+  novelty: 0.10            # 1.0 if the term first appeared less than novelty_days ago
+  source_quality: 0.05     # trust level of the sources carrying it (see below)
+  spam_penalty: 0.20       # subtracted when one source supplies nearly all mentions
+
+scale:
+  z_cap: 12.0              # z at or above this counts as 1.0
+  velocity_scale: 2.0      # velocity = tanh(climb per bucket / baseline / this)
+  categories_cap: 5        # categories at or above this count as 1.0
+  novelty_days: 7
+  sigmoid_k: 8.0           # steepness: higher spreads scores out more
+  sigmoid_mid: 0.45        # x value that scores 50
+
+source_quality:            # 0..1; by_source beats by_category beats default
+  default: 0.7
+  by_category:
+    search: 1.0
+    news: 0.9
+    developer: 0.9
+    government: 1.0
+    academic: 0.9
+    finance: 0.9
+    charts: 0.8
+    commerce: 0.8
+    social: 0.7
+    reviews: 0.7
+    jobs_economy: 0.9
+    local_events: 0.8
+  by_source: {}            # e.g. { reddit_news: 0.8 }
+
+detection:
+  sizes: ["1d"]            # bucket sizes to scan. Add "1h" for faster, noisier detection
+  min_history_buckets:     # buckets of history required before a term can be judged
+    1d: 7
+    1h: 24
+  min_count:               # per-size override of thresholds.min_count
+    1h: 3
+  projection_min_fraction: 0.25   # partly elapsed bucket is projected once this much has passed
+  projection_max_factor: 4.0
+  velocity_window: 6       # buckets used for the climb rate
+  ewma_alpha: 0.5          # smoothing for velocity
+  fade_buckets: 3          # falling this many buckets in a row = fading
+  flat_velocity: 0.05      # climb under 5% of current level per bucket counts as flat
+  tracked_days: 14         # keep re-scoring a trend this long after it last qualified
+  confirm:
+    min_categories: 2      # categories that must show the term (set 1 to keep single-category)
+    category_z_min: 2.0    # softer z used per category
+    category_min_count: 2
+  emergence:
+    warmup_days: 3         # brand-new-term rule is off until the database holds this much history
+    window_hours: 24
+
+  # Day-one detection (v0.2): sources still building their own history are judged on a borrowed
+  # baseline - the term's share of mentions on mature sources of the same category (and general
+  # word frequency if `wordfreq` is installed). Trends found this way are marked provisional.
+  # See docs/SCORING.md, "Day-one detection".
+  coldstart:
+    enabled: true
+    window_hours: 24
+    min_sources: 3         # different sources carrying the term in the window
+    min_count: 6           # mentions in the window
+    min_categories: 2      # categories where it is surprising
+    z_min: 4.0             # surprise vs the borrowed baseline (Poisson, Anscombe)
+    lift_min: 4.0          # observed / expected
+    category_z_min: 2.5
+    category_min_count: 2
+    overdispersion: 1.5    # news is burstier than Poisson; higher = stricter
+    prior_mass: 20000      # own-history mentions needed to outweigh the borrowed rate
+    min_pool_mass: 50000   # smaller category pools fall back to all mature sources
+    use_wordfreq: true
+    wordfreq_mix: geometric   # geometric | max (stricter)
+    score_factor: 0.85     # provisional trends score a little lower
+    max_trends: 40
+
+  # Breaking now (v0.2): terms whose share of each source's mentions jumped in the last hours.
+  breakout:
+    enabled: true
+    recent_hours: 6
+    prior_hours: 42
+    min_count: 6
+    min_sources: 3
+    ratio_min: 3.0         # recent share / earlier share
+    z_min: 3.0
+    max_items: 15

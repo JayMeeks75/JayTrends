@@ -1,0 +1,104 @@
+{
+ "hits": {
+  "total": {
+   "value": 79,
+   "relation": "eq"
+  },
+  "hits": [
+   {
+    "_index": "edgar_file",
+    "_id": "0001493152-26-053603:ex99-1.htm",
+    "_score": 18.422853,
+    "_source": {
+     "ciks": [
+      "0001498148"
+     ],
+     "period_ending": "2026-11-23",
+     "file_num": [
+      "000-55079"
+     ],
+     "display_names": [
+      "Artificial Intelligence Technology Solutions Inc.  (AITX)  (CIK 0001498148)"
+     ],
+     "xsl": null,
+     "sequence": "2",
+     "root_forms": [
+      "8-K"
+     ],
+     "file_date": "2026-11-23",
+     "biz_states": [
+      "MI"
+     ],
+     "sics": [
+      "7372"
+     ],
+     "form": "8-K",
+     "adsh": "0001493152-26-053603",
+     "film_num": [
+      "261580718"
+     ],
+     "biz_locations": [
+      "Ferndale, MI"
+     ],
+     "file_type": "EX-99.1",
+     "ma_i_individual": null,
+     "file_description": "EX-99.1",
+     "inc_states": [
+      "NV"
+     ],
+     "items": [
+      "8.01",
+      "9.01"
+     ]
+    }
+   },
+   {
+    "_index": "edgar_file",
+    "_id": "0001493152-26-053603:form8-k.htm",
+    "_score": 17.83567,
+    "_source": {
+     "ciks": [
+      "0001498148"
+     ],
+     "period_ending": "2026-11-23",
+     "file_num": [
+      "000-55079"
+     ],
+     "display_names": [
+      "Artificial Intelligence Technology Solutions Inc.  (AITX)  (CIK 0001498148)"
+     ],
+     "xsl": null,
+     "sequence": 1,
+     "root_forms": [
+      "8-K"
+     ],
+     "file_date": "2026-11-23",
+     "biz_states": [
+      "MI"
+     ],
+     "sics": [
+      "7372"
+     ],
+     "form": "8-K",
+     "adsh": "0001493152-26-053603",
+     "film_num": [
+      "261580718"
+     ],
+     "biz_locations": [
+      "Ferndale, MI"
+     ],
+     "file_type": "8-K",
+     "ma_i_individual": null,
+     "file_description": "8-K",
+     "inc_states": [
+      "NV"
+     ],
+     "items": [
+      "8.01",
+      "9.01"
+     ]
+    }
+   }
+  ]
+ }
+}

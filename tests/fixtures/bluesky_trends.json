@@ -1,0 +1,35 @@
+{
+ "recIdStr": "6219927747443515499",
+ "trends": [
+  {
+   "topic": "eb851329b118",
+   "displayName": "Gates Foundation funds AI school tools",
+   "description": "Bill Gates' charity plans to test AI learning tools in schools serving many low-income students.",
+   "link": "/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/eb851329b118",
+   "startedAt": "2026-11-27T23:24:20.818866+00:00",
+   "postCount": 147,
+   "status": "trending",
+   "category": "science-tech"
+  },
+  {
+   "topic": "672ee501d5a7",
+   "displayName": "Israeli strikes in Gaza",
+   "description": "Users share reports of Palestinians, aid workers, and medics killed despite the ceasefire, and cite war crime claims.",
+   "link": "/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/672ee501d5a7",
+   "startedAt": "2026-11-24T09:24:19.631131+00:00",
+   "postCount": 1583,
+   "status": "trending",
+   "category": "politics"
+  },
+  {
+   "topic": "947b3bbc998c",
+   "displayName": "Most famous person you're related to",
+   "description": "Users name their best-known relatives, from Daniel Boone to a Social Security architect.",
+   "link": "/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/947b3bbc998c",
+   "startedAt": "2026-11-27T15:04:24.785255+00:00",
+   "postCount": 2353,
+   "status": "cooling",
+   "category": "culture"
+  }
+ ]
+}

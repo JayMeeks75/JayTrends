@@ -1,0 +1,186 @@
+# config/watchlists.yaml
+# Terms/brands/packages always tracked.
+#
+# terms / brands : always get a time series and show in the report's "Watchlist movers",
+#                  even when they are not trending. An alert fires when one spikes
+#                  (z >= thresholds.alert_watchlist_z in settings.yaml, default 4).
+#                  Plain string, or {term, aliases} to merge spellings.
+# *_packages     : read by the package-registry sources (iterate_from: <key>) in
+#                  config/sources/developer.yaml. One request per package per day.
+#
+# Edit freely - these are starter examples, not recommendations.
+
+terms:
+  - artificial intelligence
+  - { term: large language model, aliases: [LLM, LLMs] }
+  - { term: AI agents, aliases: [agentic AI, AI agent] }
+  - humanoid robot
+  - solid-state battery
+  - quantum computing
+  - { term: electric vehicle, aliases: [EV, EVs] }
+  - heat pump
+  - solar panel
+  - 3D printing
+  - tariffs
+  - inflation
+  - interest rates
+  - layoffs
+  - remote work
+  - side hustle
+  - home renovation
+  - cannabis
+  - youtube
+  - google
+  - weather
+  - chatgpt
+  - ai
+  - amazon
+  - facebook
+  - instagram
+  - translate
+  - gemini
+  - gmail
+  - news
+  - tiktok
+  - apple
+  - US
+  - maps
+  - reddit
+  - netflix
+  - real madrid
+  - barcelona
+  - claude
+  - nba
+  - nfl
+  - credit
+  - roblox
+  - outlook
+  - yahoo
+  - ikea
+  - xbox
+  - walmart
+  - canva
+  - pinterest
+  - calculator
+  - microsoft
+  - flights
+  - wordle
+  - nike
+  - linkedin
+  - spotify
+  - twitter
+  - nvidia
+  - lego
+  - trump
+  - premier league
+  - academy
+  - costco
+  - zara
+  - delta
+  - thanksgiving
+  - target
+
+brands:
+  - OpenAI
+  - Anthropic
+  - Google
+  - Microsoft
+  - Apple
+  - Amazon
+  - Meta
+  - Nvidia
+  - Tesla
+  - Samsung
+  - TikTok
+  - Netflix
+  - youtube
+  - weather
+  - chatgpt
+  - ai
+  - facebook
+  - instagram
+  - translate
+  - gemini
+  - gmail
+  - news
+  - US
+  - maps
+  - reddit
+  - real madrid
+  - barcelona
+  - claude
+  - nba
+  - nfl
+  - credit
+  - roblox
+  - outlook
+  - yahoo
+  - ikea
+  - xbox
+  - walmart
+  - canva
+  - pinterest
+  - calculator
+  - flights
+  - wordle
+  - nike
+  - linkedin
+  - spotify
+  - twitter
+  - lego
+  - trump
+  - premier league
+  - academy
+  - costco
+  - zara
+  - delta
+  - thanksgiving
+  - target
+  - Brands: youtube
+
+npm_packages:
+  - react
+  - vue
+  - svelte
+  - next
+  - astro
+  - vite
+  - bun
+  - hono
+  - drizzle-orm
+  - zod
+  - tailwindcss
+  - openai
+  - ai
+  - langchain
+
+pypi_packages:
+  - requests
+  - fastapi
+  - pydantic
+  - polars
+  - duckdb
+  - uv
+  - ollama
+  - openai
+  - anthropic
+  - langchain
+  - transformers
+  - torch
+  - streamlit
+  - playwright
+
+crates:
+  - tokio
+  - axum
+  - serde
+  - polars
+  - candle-core
+
+docker_images:          # read by docker_pulls; "name" = official image, "owner/name" otherwise
+  - python
+  - node
+  - postgres
+  - redis
+  - ollama/ollama
+  - n8nio/n8n

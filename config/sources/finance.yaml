@@ -1,0 +1,109 @@
+# config/sources/finance.yaml
+# Crypto attention, company filings, macro context.
+
+# Most-searched coins, NFT collections and categories on CoinGecko in the last 24 h (no key)
+- id: coingecko_trending
+  type: crypto
+  tier: FREE-API
+  title_is_term: true
+  dedupe: id
+  schedule: "every 3h"
+  rate_limit: { per_minute: 10 }        # free tier: ~30/min
+  params:
+    provider: coingecko
+    include: [coins, categories]
+
+# Biggest 24 h movers with real volume (free key: coinmarketcap.com/api)
+- id: cmc_movers
+  type: crypto
+  tier: FREE-API
+  title_is_term: true
+  dedupe: id
+  schedule: "every 6h"
+  auth_env: [CMC_API_KEY]
+  rate_limit: { per_minute: 10 }
+  params:
+    provider: coinmarketcap
+    limit: 20
+    min_volume: 1000000
+
+# SEC filings that mention your watchlist terms (no key; CONTACT_EMAIL is sent as SEC requires)
+- id: sec_filings
+  type: sec_edgar
+  tier: FREE-API
+  title_is_term: true
+  schedule: "daily 10:00"
+  rate_limit: { per_second: 2 }
+  params:
+    terms_from: terms
+    forms: [8-K, 10-K, 10-Q, S-1, 6-K]
+    days: 2
+    max_per_term: 50
+
+# FRED: newest economic data releases (free key: fred.stlouisfed.org/docs/api/api_key.html)
+- id: fred_releases
+  type: json_api
+  tier: FREE-API
+  schedule: "daily 15:00"
+  auth_env: [FRED_API_KEY]
+  rate_limit: { per_second: 1 }
+  url: https://api.stlouisfed.org/fred/series/updates
+  region: US
+  lang: en
+  weight: 0.5
+  params:
+    query: { api_key: "${FRED_API_KEY}", file_type: json, limit: 100, filter_value: macro }
+    items_path: "$.seriess"
+    url_template: "https://fred.stlouisfed.org/series/{id}"
+    mapping:
+      native_id: "$.id"
+      title: "$.title"
+      text: "$.notes"
+      published_at: "$.last_updated"
+
+# Polymarket: prediction markets with the most money traded in the last 24 h (no key).
+# Rising volume on a question = people paying attention to that outcome.
+- id: polymarket_events
+  type: json_api
+  tier: FREE-API
+  schedule: "every 3h"
+  rate_limit: { per_second: 2 }
+  url: https://gamma-api.polymarket.com/events
+  weight: 0.5
+  params:
+    query: { limit: 50, active: "true", closed: "false", order: volume24hr, ascending: "false" }
+    id_per: day
+    url_template: "https://polymarket.com/event/{slug}"
+    mapping:
+      native_id: "$.id"
+      title: "$.title"
+      text: "$.description"
+      published_at: "$.creationDate"
+      metrics.volume_24h: "$.volume24hr"
+      metrics.comments: "$.commentCount"
+      metrics.rank: "@rank"
+
+# Alpha Vantage: most actively traded US stocks today (free key: alphavantage.co/support/#api-key).
+# Free keys allow 25 requests a day; this uses 1.
+- id: alphavantage_most_active
+  type: json_api
+  tier: FREE-API
+  title_is_term: true
+  schedule: "daily 17:00"
+  auth_env: [ALPHAVANTAGE_API_KEY]
+  rate_limit: { per_minute: 5, per_day: 25 }
+  url: https://www.alphavantage.co/query
+  region: US
+  weight: 0.3
+  params:
+    query: { function: TOP_GAINERS_LOSERS, apikey: "${ALPHAVANTAGE_API_KEY}" }
+    items_path: "$.most_actively_traded"
+    id_per: day
+    max_items: 20
+    url_template: "https://finance.yahoo.com/quote/{ticker}"
+    mapping:
+      native_id: "$.ticker"
+      title: "$.ticker"
+      metrics.volume: "$.volume"
+      metrics.price: "$.price"
+      metrics.rank: "@rank"

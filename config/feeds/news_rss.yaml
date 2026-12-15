@@ -1,0 +1,125 @@
+# config/feeds/news_rss.yaml
+# RSS feed URLs with language + region. Used by the `news_rss` source (type: rss).
+#
+# name:    short id -> signals get source "rss_<name>" (each outlet counts separately)
+# lang:    ISO 639-1     region: ISO country or global
+# topic:   for your own filtering/reports only
+# enabled: false to switch one feed off without deleting it
+#
+# Feed URLs change. A dead feed is logged as "feed failed" and skipped; check
+# data/logs/trending_agent.log after the first `trend collect` and fix or disable.
+# Reuters and AP have no public RSS any more - they reach you through Google News.
+# Checked live 2026-11-27: all feeds answered except cnbc_* (403) and venturebeat (429)
+# from a cloud server; they may work from a home connection.
+
+feeds:
+  # ---------------- general / world (US) ----------------
+  - { name: npr_news,          url: "https://feeds.npr.org/1001/rss.xml",                                   lang: en, region: US, topic: general }
+  - { name: nyt_home,          url: "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",            lang: en, region: US, topic: general }
+  - { name: cbs_news,          url: "https://www.cbsnews.com/latest/rss/main",                              lang: en, region: US, topic: general }
+  - { name: abc_news,          url: "https://abcnews.go.com/abcnews/topstories",                            lang: en, region: US, topic: general }
+  - { name: fox_news,          url: "https://moxie.foxnews.com/google-publisher/latest.xml",                lang: en, region: US, topic: general }
+  - { name: politico,          url: "https://rss.politico.com/politics-news.xml",                           lang: en, region: US, topic: politics }
+  - { name: the_hill,          url: "https://thehill.com/news/feed/",                                       lang: en, region: US, topic: politics }
+  - { name: wsj_world,         url: "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",                 lang: en, region: US, topic: general }
+
+  # ---------------- general / world (international) ----------------
+  - { name: bbc_world,         url: "https://feeds.bbci.co.uk/news/world/rss.xml",                          lang: en, region: GB, topic: general }
+  - { name: guardian_world,    url: "https://www.theguardian.com/world/rss",                                lang: en, region: GB, topic: general }
+  - { name: independent,       url: "https://www.independent.co.uk/news/world/rss",                         lang: en, region: GB, topic: general }
+  - { name: sky_news,          url: "https://feeds.skynews.com/feeds/rss/world.xml",                        lang: en, region: GB, topic: general }
+  - { name: aljazeera,         url: "https://www.aljazeera.com/xml/rss/all.xml",                            lang: en, region: global, topic: general }
+  - { name: dw,                url: "https://rss.dw.com/rdf/rss-en-all",                                    lang: en, region: DE, topic: general }
+  - { name: france24,          url: "https://www.france24.com/en/rss",                                      lang: en, region: FR, topic: general }
+  - { name: euronews,          url: "https://www.euronews.com/rss",                                         lang: en, region: global, topic: general }
+  - { name: cbc,               url: "https://www.cbc.ca/webfeed/rss/rss-topstories",                        lang: en, region: CA, topic: general }
+  - { name: abc_au,            url: "https://www.abc.net.au/news/feed/51120/rss.xml",                       lang: en, region: AU, topic: general }
+  - { name: scmp,              url: "https://www.scmp.com/rss/91/feed",                                     lang: en, region: HK, topic: general }
+  - { name: japan_times,       url: "https://www.japantimes.co.jp/feed/",                                   lang: en, region: JP, topic: general }
+  - { name: the_hindu,         url: "https://www.thehindu.com/news/national/feeder/default.rss",            lang: en, region: IN, topic: general, enabled: false }   # 403 to bots on every run (2026-11-28)
+  - { name: times_of_india,    url: "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",           lang: en, region: IN, topic: general }
+  - { name: straits_times,     url: "https://www.straitstimes.com/news/world/rss.xml",                      lang: en, region: SG, topic: general }
+
+  # ---------------- Google News (aggregates Reuters, AP, etc.) ----------------
+  - { name: gnews_top_us,      url: "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",                                                   lang: en, region: US, topic: general }
+  - { name: gnews_tech,        url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",               lang: en, region: US, topic: tech }
+  - { name: gnews_business,    url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en",                 lang: en, region: US, topic: business }
+  - { name: gnews_entertain,   url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en",            lang: en, region: US, topic: entertainment }
+  - { name: gnews_science,     url: "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en",                  lang: en, region: US, topic: science }
+  - { name: gnews_health,      url: "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-US&gl=US&ceid=US:en",                   lang: en, region: US, topic: health }
+  - { name: gnews_sports,      url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en",                   lang: en, region: US, topic: sports }
+
+  # ---------------- tech ----------------
+  - { name: techcrunch,        url: "https://techcrunch.com/feed/",                                         lang: en, region: US, topic: tech }
+  - { name: the_verge,         url: "https://www.theverge.com/rss/index.xml",                               lang: en, region: US, topic: tech }
+  - { name: ars_technica,      url: "https://feeds.arstechnica.com/arstechnica/index",                      lang: en, region: US, topic: tech }
+  - { name: wired,             url: "https://www.wired.com/feed/rss",                                       lang: en, region: US, topic: tech }
+  - { name: engadget,          url: "https://www.engadget.com/rss.xml",                                     lang: en, region: US, topic: tech }
+  - { name: venturebeat,       url: "https://venturebeat.com/feed/",                                        lang: en, region: US, topic: tech }
+  - { name: zdnet,             url: "https://www.zdnet.com/news/rss.xml",                                   lang: en, region: US, topic: tech }
+  - { name: cnet,              url: "https://www.cnet.com/rss/news/",                                       lang: en, region: US, topic: tech }
+  - { name: techradar,         url: "https://www.techradar.com/rss",                                        lang: en, region: GB, topic: tech }
+  - { name: mit_tech_review,   url: "https://www.technologyreview.com/feed/",                               lang: en, region: US, topic: tech }
+  - { name: the_register,      url: "https://www.theregister.com/headlines.atom",                           lang: en, region: GB, topic: tech }
+  - { name: toms_hardware,     url: "https://www.tomshardware.com/feeds/all",                               lang: en, region: US, topic: tech }
+  - { name: gizmodo,           url: "https://gizmodo.com/rss",                                              lang: en, region: US, topic: tech }
+  - { name: mashable,          url: "https://mashable.com/feeds/rss/all",                                   lang: en, region: US, topic: tech }
+  - { name: the_next_web,      url: "https://thenextweb.com/feed",                                          lang: en, region: global, topic: tech }
+  - { name: nine_to_five_mac,  url: "https://9to5mac.com/feed/",                                            lang: en, region: US, topic: tech }
+  - { name: nine_to_five_goog, url: "https://9to5google.com/feed/",                                         lang: en, region: US, topic: tech }
+  - { name: slashdot,          url: "https://rss.slashdot.org/Slashdot/slashdotMain",                       lang: en, region: US, topic: tech }
+  - { name: hackaday,          url: "https://hackaday.com/blog/feed/",                                      lang: en, region: global, topic: tech }
+  - { name: bbc_tech,          url: "https://feeds.bbci.co.uk/news/technology/rss.xml",                     lang: en, region: GB, topic: tech }
+  - { name: guardian_tech,     url: "https://www.theguardian.com/technology/rss",                           lang: en, region: GB, topic: tech }
+  - { name: nyt_tech,          url: "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",          lang: en, region: US, topic: tech }
+  - { name: npr_tech,          url: "https://feeds.npr.org/1019/rss.xml",                                   lang: en, region: US, topic: tech }
+  - { name: github_blog,       url: "https://github.blog/feed/",                                            lang: en, region: global, topic: tech }
+  - { name: google_blog,       url: "https://blog.google/rss/",                                             lang: en, region: global, topic: tech }
+  - { name: openai_news,       url: "https://openai.com/news/rss.xml",                                      lang: en, region: global, topic: tech }
+
+  # ---------------- business / finance / crypto ----------------
+  - { name: cnbc_top,          url: "https://www.cnbc.com/id/100003114/device/rss/rss.html",                lang: en, region: US, topic: business }
+  - { name: cnbc_tech,         url: "https://www.cnbc.com/id/19854910/device/rss/rss.html",                 lang: en, region: US, topic: business }
+  - { name: marketwatch,       url: "https://feeds.content.dowjones.io/public/rss/mw_topstories",           lang: en, region: US, topic: business }
+  - { name: yahoo_finance,     url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=^GSPC&region=US&lang=en-US", lang: en, region: US, topic: business }
+  - { name: nyt_business,      url: "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",            lang: en, region: US, topic: business }
+  - { name: npr_business,      url: "https://feeds.npr.org/1006/rss.xml",                                   lang: en, region: US, topic: business }
+  - { name: bbc_business,      url: "https://feeds.bbci.co.uk/news/business/rss.xml",                       lang: en, region: GB, topic: business }
+  - { name: guardian_business, url: "https://www.theguardian.com/uk/business/rss",                          lang: en, region: GB, topic: business }
+  - { name: economist,         url: "https://www.economist.com/latest/rss.xml",                             lang: en, region: GB, topic: business }
+  - { name: ft_home,           url: "https://www.ft.com/rss/home",                                          lang: en, region: GB, topic: business }
+  - { name: fortune,           url: "https://fortune.com/feed/",                                            lang: en, region: US, topic: business }
+  - { name: business_insider,  url: "https://feeds.businessinsider.com/custom/all",                         lang: en, region: US, topic: business }
+  - { name: coindesk,          url: "https://www.coindesk.com/arc/outboundfeeds/rss/",                      lang: en, region: global, topic: crypto }
+  - { name: cointelegraph,     url: "https://cointelegraph.com/rss",                                        lang: en, region: global, topic: crypto }
+
+  # ---------------- entertainment / gaming ----------------
+  - { name: variety,           url: "https://variety.com/feed/",                                            lang: en, region: US, topic: entertainment }
+  - { name: hollywood_rep,     url: "https://www.hollywoodreporter.com/feed/",                              lang: en, region: US, topic: entertainment }
+  - { name: billboard,         url: "https://www.billboard.com/feed/",                                      lang: en, region: US, topic: music }
+  - { name: rolling_stone,     url: "https://www.rollingstone.com/feed/",                                   lang: en, region: US, topic: music }
+  - { name: pitchfork,         url: "https://pitchfork.com/rss/news/",                                      lang: en, region: US, topic: music }
+  - { name: polygon,           url: "https://www.polygon.com/rss/index.xml",                                lang: en, region: US, topic: gaming }
+  - { name: kotaku,            url: "https://kotaku.com/rss",                                               lang: en, region: US, topic: gaming }
+  - { name: pc_gamer,          url: "https://www.pcgamer.com/rss/",                                         lang: en, region: US, topic: gaming }
+  - { name: eurogamer,         url: "https://www.eurogamer.net/feed",                                       lang: en, region: GB, topic: gaming }
+
+  # ---------------- science / health / sports / lifestyle ----------------
+  - { name: sciencedaily,      url: "https://www.sciencedaily.com/rss/all.xml",                             lang: en, region: global, topic: science }
+  - { name: new_scientist,     url: "https://www.newscientist.com/feed/home/",                              lang: en, region: GB, topic: science }
+  - { name: nature,            url: "https://www.nature.com/nature.rss",                                    lang: en, region: global, topic: science }
+  - { name: nasa,              url: "https://www.nasa.gov/news-release/feed/",                              lang: en, region: US, topic: science }
+  - { name: stat_news,         url: "https://www.statnews.com/feed/",                                       lang: en, region: US, topic: health, enabled: false }   # 403 to bots on every run (2026-11-28)
+  - { name: espn,              url: "https://www.espn.com/espn/rss/news",                                   lang: en, region: US, topic: sports }
+  - { name: cbs_sports,        url: "https://www.cbssports.com/rss/headlines/",                             lang: en, region: US, topic: sports }
+  - { name: bbc_sport,         url: "https://feeds.bbci.co.uk/sport/rss.xml",                               lang: en, region: GB, topic: sports }
+  - { name: lifehacker,        url: "https://lifehacker.com/feed/rss",                                      lang: en, region: US, topic: lifestyle }
+
+  # ---------------- other languages ----------------
+  - { name: spiegel,           url: "https://www.spiegel.de/schlagzeilen/index.rss",                        lang: de, region: DE, topic: general }
+  - { name: tagesschau,        url: "https://www.tagesschau.de/index~rss2.xml",                             lang: de, region: DE, topic: general }
+  - { name: le_monde,          url: "https://www.lemonde.fr/rss/une.xml",                                   lang: fr, region: FR, topic: general }
+  - { name: el_pais,           url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",     lang: es, region: ES, topic: general }
+  - { name: repubblica,        url: "https://www.repubblica.it/rss/homepage/rss2.0.xml",                     lang: it, region: IT, topic: general }
+  - { name: nhk,               url: "https://news.web.nhk/n-data/conf/na/rss/cat0.xml",                       lang: ja, region: JP, topic: general }
+  - { name: g1_globo,          url: "https://g1.globo.com/rss/g1/",                                         lang: pt, region: BR, topic: general }

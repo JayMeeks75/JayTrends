@@ -1,0 +1,9 @@
+{
+ "crate": {
+  "id": "tokio",
+  "name": "tokio",
+  "description": "An event-driven, non-blocking I/O platform for writing asynchronous I/O\nbacked applications.\n",
+  "downloads": 1255773514,
+  "recent_downloads": 334090952
+ }
+}

@@ -1,0 +1,67 @@
+# config/sources/jobs_economy.yaml
+# Hiring and economic activity: which skills and roles are suddenly in demand.
+
+# Remote job postings (no key). Remotive asks for at most a few requests per day.
+- id: remotive_jobs
+  type: json_api
+  tier: FREE-API
+  schedule: "daily 07:30"
+  rate_limit: { per_minute: 2 }
+  url: https://remotive.com/api/remote-jobs
+  lang: en
+  weight: 0.5
+  params:
+    query: { limit: 200 }
+    items_path: "$.jobs"
+    max_items: 200
+    mapping:
+      native_id: "$.id"
+      title: "$.title"
+      text: "$.tags"
+      url: "$.url"
+      published_at: "$.publication_date"
+
+# US federal job postings (free key: developer.usajobs.gov; USAJOBS_EMAIL = the email you registered with)
+- id: usajobs_new
+  type: json_api
+  tier: FREE-API
+  schedule: "daily 07:45"
+  auth_env: [USAJOBS_API_KEY, USAJOBS_EMAIL]
+  rate_limit: { per_second: 1 }
+  url: https://data.usajobs.gov/api/search
+  region: US
+  lang: en
+  weight: 0.5
+  params:
+    query: { DatePosted: 1, ResultsPerPage: 250 }
+    headers: { Authorization-Key: "${USAJOBS_API_KEY}", User-Agent: "${USAJOBS_EMAIL}", Host: data.usajobs.gov }
+    items_path: "$.SearchResult.SearchResultItems"
+    max_items: 250
+    mapping:
+      native_id: "$.MatchedObjectId"
+      title: "$.MatchedObjectDescriptor.PositionTitle"
+      text: "$.MatchedObjectDescriptor.OrganizationName"
+      url: "$.MatchedObjectDescriptor.PositionURI"
+      published_at: "$.MatchedObjectDescriptor.PublicationStartDate"
+
+# Adzuna: job ad counts per watchlist term (free key: developer.adzuna.com)
+- id: adzuna_watch
+  type: json_api
+  tier: FREE-API
+  title_is_term: true
+  dedupe: id
+  schedule: "daily 08:00"
+  auth_env: [ADZUNA_APP_ID, ADZUNA_APP_KEY]
+  rate_limit: { per_second: 1 }
+  url: "https://api.adzuna.com/v1/api/jobs/us/search/1"
+  region: US
+  lang: en
+  params:
+    iterate_from: terms
+    id_per: day
+    query: { app_id: "${ADZUNA_APP_ID}", app_key: "${ADZUNA_APP_KEY}", what_phrase: "{item}", results_per_page: 1, max_days_old: 1 }
+    title_template: "{item}"
+    url_template: "https://www.adzuna.com/search?q={item}"
+    mapping:
+      title: "$.count"
+      metrics.posts: "$.count"

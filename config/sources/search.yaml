@@ -1,0 +1,36 @@
+# config/sources/search.yaml
+# Google Trends, Wikipedia, Naver, Yandex
+# Category defaults to "search" (this file's name).
+
+- id: wikipedia_top
+  type: wikipedia
+  tier: FREE-API
+  title_is_term: true              # the article title IS the topic
+  dedupe: id                       # same article on a new day is a new observation, not a repeat
+  schedule: "daily 06:30"          # Wikimedia publishes yesterday's totals a few hours after 00:00 UTC
+  rate_limit: { per_second: 20 }
+  params:
+    projects: [en.wikipedia, de.wikipedia, es.wikipedia, fr.wikipedia, ja.wikipedia]
+    top_n: 200
+
+# Google Trends "Trending now" public RSS feed (no key). One signal per query per region per day.
+- id: google_trends
+  type: google_trends
+  tier: FEED
+  title_is_term: true              # the search query IS the topic
+  dedupe: id                       # the same query tomorrow is a new observation
+  schedule: "every 1h"
+  rate_limit: { per_minute: 10 }
+  params:
+    geos: [US, GB, CA, AU, IN]
+    max_news: 3
+
+# Week 5 - Naver DataLab (Korea); needs NAVER_CLIENT_ID / NAVER_CLIENT_SECRET
+- id: naver_datalab
+  type: naver
+  enabled: false
+  tier: FREE-API
+  schedule: "daily 07:00"
+  auth_env: [NAVER_CLIENT_ID, NAVER_CLIENT_SECRET]
+  region: KR
+  lang: ko

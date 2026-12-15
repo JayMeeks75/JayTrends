@@ -1,0 +1,22 @@
+{
+  "kind": "youtube#videoListResponse",
+  "items": [
+    {
+      "id": "abc123XYZ00",
+      "snippet": {
+        "publishedAt": "2026-11-26T15:00:12Z",
+        "title": "I Tested Every Solid-State Battery Phone",
+        "description": "We tested five phones with solid-state batteries.\nSponsored by nobody.\nChapters:\n0:00 Intro",
+        "tags": ["solid-state battery", "smartphone", "review"],
+        "defaultAudioLanguage": "en-US"
+      },
+      "statistics": {"viewCount": "1834021", "likeCount": "90211", "commentCount": "4410"}
+    },
+    {
+      "id": "def456XYZ00",
+      "snippet": {"publishedAt": "2026-11-27T02:00:00Z", "title": "Black Friday Haul", "description": ""},
+      "statistics": {"viewCount": "220400"}
+    },
+    {"id": "broken", "snippet": {}}
+  ]
+}

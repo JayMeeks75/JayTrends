@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Sample Atom</title>
+  <entry>
+    <title>Atom entry about quantum networking</title>
+    <link href="https://atom.example.org/q1"/>
+    <id>urn:uuid:q1</id>
+    <updated>{NOW_ISO}</updated>
+    <content type="html">&lt;p&gt;Quantum networking test spans 100 km.&lt;/p&gt;</content>
+  </entry>
+</feed>

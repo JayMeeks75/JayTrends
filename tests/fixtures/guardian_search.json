@@ -1,0 +1,4 @@
+{"response": {"status": "ok", "total": 2, "results": [
+  {"id": "technology/2026/nov/27/ai-chip", "type": "article", "webTitle": "AI chip startup raises $2bn", "webUrl": "https://www.theguardian.com/technology/2026/nov/27/ai-chip", "webPublicationDate": "2026-11-27T09:30:00Z", "fields": {"trailText": "Funding round led by <strong>sovereign funds</strong>"}},
+  {"id": "world/2026/nov/27/summit", "type": "article", "webTitle": "Climate summit ends", "webUrl": "https://www.theguardian.com/world/2026/nov/27/summit", "webPublicationDate": "2026-11-27T08:00:00Z", "fields": {"trailText": "Deal reached."}}
+]}}

@@ -1,0 +1,4 @@
+{"articles": [
+  {"url": "https://news.example.com/ai-act", "url_mobile": "", "title": "EU AI Act enforcement begins", "seendate": "20261127T213000Z", "socialimage": "", "domain": "news.example.com", "language": "English", "sourcecountry": "Belgium"},
+  {"url": "https://other.example.com/ai", "title": "AI rules explained", "seendate": "20261127T210000Z", "domain": "other.example.com", "language": "English", "sourcecountry": "United States"}
+]}

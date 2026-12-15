@@ -1,0 +1,59 @@
+# config/aliases.yaml
+# Term canonicalization (GPT5 == GPT-5).
+#
+# <canonical label>: [other spellings]
+# Matching ignores case, punctuation and spacing, so "GPT-5", "gpt 5" and "GPT5"
+# only need listing once if they differ beyond that ("gpt5" vs "gpt 5" do differ:
+# one has a space). Aliases in watchlists.yaml are merged in automatically.
+#
+# Add entries during your daily review whenever one thing shows up as several terms.
+
+# --- places / groups ---
+United States: [US, U.S., USA, U.S.A., United States of America, America]
+United Kingdom: [UK, U.K., Britain, Great Britain]
+European Union: [EU, E.U.]
+United Nations: [UN, U.N.]
+China: [PRC, People's Republic of China, Mainland China]
+NATO: [N.A.T.O., North Atlantic Treaty Organization]
+Federal Reserve: [Fed, The Fed, US Federal Reserve]
+Supreme Court: [SCOTUS, US Supreme Court]
+
+# --- companies / products ---
+OpenAI: [Open AI]
+ChatGPT: [Chat GPT, chatgpt app]
+GPT-5: [GPT5]
+Anthropic: []
+Claude: [Claude AI]
+Google: [Google LLC]
+Alphabet: [Alphabet Inc]
+Gemini: [Google Gemini]
+Microsoft: [MSFT, Microsoft Corp]
+Apple: [Apple Inc, AAPL]
+iPhone: [iphones]
+Amazon: [Amazon.com, AMZN]
+AWS: [Amazon Web Services]
+Meta: [Meta Platforms]
+Facebook: [FB]
+Nvidia: [NVIDIA Corp, NVDA]
+Tesla: [Tesla Inc, TSLA]
+X (Twitter): [Twitter, X.com, X Corp]
+TikTok: [Tik Tok]
+YouTube: [You Tube, YT]
+Netflix: [NFLX]
+Samsung: [Samsung Electronics]
+Bitcoin: [BTC]
+Ethereum: [ETH, Ether]
+Hugging Face: [HuggingFace]
+GitHub: [Github Inc]
+Node.js: [NodeJS]
+PostgreSQL: [Postgres]
+JavaScript: [JS]
+TypeScript: []
+Kubernetes: [K8s]
+
+# --- concepts ---
+artificial intelligence: [AI, A.I.]
+large language model: [LLM, LLMs, large language models]
+electric vehicle: [EV, EVs, electric vehicles, electric cars]
+cryptocurrency: [crypto, cryptocurrencies]
+interest rates: [interest rate]

@@ -1,0 +1,52 @@
+[
+ {
+  "_id": "6afb9f510fb9a883000fc9f5",
+  "id": "thinkingmachines/Inkling-2-Mini",
+  "likes": 6470,
+  "trendingScore": 1240,
+  "private": false,
+  "downloads": 155741,
+  "tags": [
+   "transformers",
+   "safetensors",
+   "inkling2_loop",
+   "image-text-to-text",
+   "conversational",
+   "moe",
+   "license:apache-2.0",
+   "eval-results",
+   "endpoints_compatible",
+   "8-bit",
+   "modelopt",
+   "region:us"
+  ],
+  "pipeline_tag": "image-text-to-text",
+  "library_name": "transformers",
+  "createdAt": "2026-11-17T00:26:57.000Z",
+  "modelId": "thinkingmachines/Inkling-2-Mini"
+ },
+ {
+  "_id": "6b00469c3dfd4d5fd199741b",
+  "id": "unsloth/Inkling-2-Mini-GGUF",
+  "likes": 1614,
+  "trendingScore": 1111,
+  "private": false,
+  "downloads": 3302340,
+  "tags": [
+   "gguf",
+   "conversational",
+   "image-text-to-text",
+   "moe",
+   "unsloth",
+   "base_model:thinkingmachines/Inkling-2-Mini",
+   "base_model:quantized:thinkingmachines/Inkling-2-Mini",
+   "license:apache-2.0",
+   "endpoints_compatible",
+   "region:us",
+   "imatrix"
+  ],
+  "pipeline_tag": "image-text-to-text",
+  "createdAt": "2026-11-20T13:09:48.000Z",
+  "modelId": "unsloth/Inkling-2-Mini-GGUF"
+ }
+]

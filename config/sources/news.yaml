@@ -1,0 +1,79 @@
+# config/sources/news.yaml
+# GDELT (GKG), Media Cloud, Guardian, NYT, RSS bundle
+# Category defaults to "news" (this file's name).
+
+- id: news_rss
+  type: rss
+  tier: FEED
+  schedule: "every 30m"
+  rate_limit: { per_second: 4 }
+  params:
+    feeds_file: feeds/news_rss.yaml
+    max_age_days: 3
+    max_per_feed: 50
+    workers: 6
+
+- id: guardian_latest
+  type: json_api
+  tier: FREE-API
+  schedule: "every 30m"
+  auth_env: [GUARDIAN_API_KEY]
+  rate_limit: { per_second: 1, per_day: 500 }    # developer key limits: 1/second, 500/day
+  url: https://content.guardianapis.com/search
+  lang: en
+  region: GB
+  params:
+    query: { api-key: "${GUARDIAN_API_KEY}", page-size: 50, order-by: newest, show-fields: trailText }
+    items_path: "$.response.results"
+    mapping:
+      native_id: "$.id"
+      title: "$.webTitle"
+      url: "$.webUrl"
+      text: "$.fields.trailText"
+      published_at: "$.webPublicationDate"
+
+- id: nyt_most_viewed
+  type: json_api
+  tier: FREE-API
+  schedule: "every 6h"
+  auth_env: [NYT_API_KEY]
+  rate_limit: { per_minute: 5, per_day: 500 }
+  url: https://api.nytimes.com/svc/mostpopular/v2/viewed/1.json
+  lang: en
+  region: US
+  params:
+    query: { api-key: "${NYT_API_KEY}" }
+    items_path: "$.results"
+    id_per: day                 # same article can rank again tomorrow
+    mapping:
+      native_id: "$.id"
+      title: "$.title"
+      url: "$.url"
+      text: "$.abstract"
+      published_at: "$.published_date"
+      metrics.rank: "@rank"
+
+# GDELT Global Knowledge Graph: every article GDELT saw in the last 15 minutes (~5 MB zip)
+- id: gdelt_gkg
+  type: gdelt
+  tier: FREE-API
+  schedule: "every 15m"
+  rate_limit: { per_second: 1 }
+  params:
+    mode: gkg
+    max_records: 3000
+    max_themes: 8
+
+# Media Cloud search for your own terms (replaces the GDELT DOC watch; edit the queries)
+# Needs MC_API_KEY in .env (free key from search.mediacloud.org)
+- id: mediacloud_watch
+  type: mediacloud
+  tier: FREE-API
+  schedule: "every 1h"
+  auth_env: [MC_API_KEY]
+  rate_limit: { per_minute: 20, burst: 1 }
+  params:
+    queries: ['"artificial intelligence"', "tariffs"]
+    collection_ids: [34412234]       # United States - National
+    days: 1
+    max_records: 100

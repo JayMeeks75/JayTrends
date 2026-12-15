@@ -1,0 +1,90 @@
+# config/sources/academic.yaml
+# New research: arXiv, OpenAlex, PubMed, bioRxiv/medRxiv, Semantic Scholar.
+# Category defaults to "academic". Papers are noisy, so weights start at 0.5.
+
+- id: arxiv_ai
+  type: academic
+  tier: FREE-API
+  schedule: "every 6h"
+  rate_limit: { per_second: 0.33 }      # arXiv asks for at most 1 request every 3 seconds
+  weight: 0.5
+  lang: en
+  params:
+    provider: arxiv
+    categories: [cs.AI, cs.LG, cs.CL, cs.CV, cs.RO]
+    max_results: 150
+
+- id: arxiv_science
+  type: academic
+  tier: FREE-API
+  schedule: "every 12h"
+  rate_limit: { per_second: 0.33 }
+  weight: 0.5
+  lang: en
+  params:
+    provider: arxiv
+    categories: [quant-ph, cond-mat.mtrl-sci, physics.app-ph, q-bio.BM, eess.SY]
+    max_results: 100
+
+- id: openalex_new
+  type: academic
+  tier: FREE-API
+  schedule: "daily 05:00"
+  rate_limit: { per_second: 5 }         # polite pool with CONTACT_EMAIL: 10/s
+  weight: 0.4
+  params:
+    provider: openalex
+    days: 1
+    per_page: 200
+    filter: "language:en"
+
+- id: pubmed_new
+  type: academic
+  tier: FREE-API
+  schedule: "daily 05:15"
+  rate_limit: { per_second: 2 }         # 3/s without NCBI_API_KEY, 10/s with
+  weight: 0.4
+  lang: en
+  params:
+    provider: pubmed
+    days: 1
+    max_results: 200
+
+- id: biorxiv_new
+  type: academic
+  tier: FREE-API
+  schedule: "daily 05:30"
+  rate_limit: { per_second: 1 }
+  weight: 0.4
+  lang: en
+  params:
+    provider: biorxiv
+    server: biorxiv
+    days: 1
+    max_pages: 5
+
+- id: medrxiv_new
+  type: academic
+  tier: FREE-API
+  schedule: "daily 05:45"
+  rate_limit: { per_second: 1 }
+  weight: 0.4
+  lang: en
+  params:
+    provider: biorxiv
+    server: medrxiv
+    days: 1
+    max_pages: 3
+
+# Searches papers for your watchlist terms. Without a key Semantic Scholar often answers 429.
+- id: semantic_scholar_watch
+  type: academic
+  enabled: false
+  tier: FREE-API
+  schedule: "daily 06:00"
+  rate_limit: { per_second: 0.5 }
+  weight: 0.5
+  params:
+    provider: semantic_scholar
+    days: 7
+    limit: 50

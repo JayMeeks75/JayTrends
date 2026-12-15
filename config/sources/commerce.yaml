@@ -1,0 +1,114 @@
+# config/sources/commerce.yaml
+# Products and shopping. No free keyless API ranks products, so these need keys or are
+# SCRAPE sources that stay off until you have checked the site's terms.
+
+# eBay Browse API: newly listed items for your watchlist terms (free key: developer.ebay.com).
+# Listing counts per term show demand building. Needs an OAuth app token in EBAY_APP_TOKEN
+# (create with your client id/secret; tokens last 2 hours) - planned to be automated.
+- id: ebay_watch
+  type: json_api
+  enabled: false
+  tier: FREE-API
+  title_is_term: true
+  schedule: "daily 13:00"
+  auth_env: [EBAY_APP_TOKEN]
+  rate_limit: { per_second: 1 }
+  url: "https://api.ebay.com/buy/browse/v1/item_summary/search"
+  params:
+    iterate_from: terms
+    query: { q: "{item}", sort: newlyListed, limit: 50 }
+    headers: { Authorization: "Bearer ${EBAY_APP_TOKEN}", X-EBAY-C-MARKETPLACE-ID: EBAY_US }
+    items_path: "$.itemSummaries"
+    title_template: "{item}"
+    mapping:
+      native_id: "$.itemId"
+      title: "$.title"
+      url: "$.itemWebUrl"
+      published_at: "$.itemCreationDate"
+
+# Amazon Movers & Shakers (SCRAPE - Amazon's terms prohibit scraping; keep off)
+- id: amazon_movers
+  type: scrape
+  enabled: false
+  tier: SCRAPE
+  title_is_term: false
+  dedupe: id
+  schedule: "daily 14:00"
+  rate_limit: { per_minute: 1 }
+  url: https://www.amazon.com/gp/movers-and-shakers
+  params:
+    item: "div.p13n-sc-uncoverable-faceout"
+    title: "div._cDEzb_p13n-sc-css-line-clamp-3_g3dy1, div.p13n-sc-truncate"
+    link: "a.a-link-normal@href"
+    max_items: 50
+    id_per: day
+
+# Kickstarter "popular" projects (SCRAPE - check terms first)
+- id: kickstarter_popular
+  type: scrape
+  enabled: false
+  tier: SCRAPE
+  dedupe: id
+  schedule: "daily 14:30"
+  rate_limit: { per_minute: 1 }
+  url: https://www.kickstarter.com/discover/advanced?sort=popularity
+  params:
+    item: "div.js-react-proj-card"
+    title: "h3"
+    link: "a@href"
+    max_items: 40
+    id_per: day
+
+# Etsy: new listings for your watchlist terms (free key: etsy.com/developers/your-apps)
+- id: etsy_watch
+  type: json_api
+  tier: FREE-API
+  title_is_term: true
+  schedule: "daily 13:15"
+  auth_env: [ETSY_API_KEY, ETSY_SHARED_SECRET]
+  rate_limit: { per_second: 2 }
+  url: "https://api.etsy.com/v3/application/listings/active"
+  lang: en
+  params:
+    iterate_from: terms
+    query: { keywords: "{item}", sort_on: created, sort_order: desc, limit: 100 }
+    headers: { x-api-key: "${ETSY_API_KEY}:${ETSY_SHARED_SECRET}" }
+    items_path: "$.results"
+    title_template: "{item}"
+    mapping:
+      native_id: "$.listing_id"
+      title: "$.title"
+      text: "$.title"
+      url: "$.url"
+      published_at: "$.created_timestamp"
+      metrics.likes: "$.num_favorers"
+      metrics.views: "$.views"
+
+# Product Hunt: today's top-ranked product launches (free developer token:
+# api.producthunt.com/v2/oauth/applications -> add an application -> developer token).
+# Product Hunt's API terms allow non-commercial use only without their permission.
+- id: producthunt_today
+  type: json_api
+  tier: FREE-API
+  schedule: "every 6h"
+  auth_env: [PRODUCTHUNT_TOKEN]
+  rate_limit: { per_minute: 10 }
+  url: https://api.producthunt.com/v2/api/graphql
+  lang: en
+  weight: 0.5
+  params:
+    method: POST
+    headers: { Authorization: "Bearer ${PRODUCTHUNT_TOKEN}", Accept: application/json }
+    body:
+      query: "{ posts(first: 30, featured: true, order: RANKING) { edges { node { id name tagline url createdAt votesCount commentsCount } } } }"
+    items_path: "$.data.posts.edges"
+    id_per: day
+    mapping:
+      native_id: "$.node.id"
+      title: "$.node.name"
+      text: "$.node.tagline"
+      url: "$.node.url"
+      published_at: "$.node.createdAt"
+      metrics.votes: "$.node.votesCount"
+      metrics.comments: "$.node.commentsCount"
+      metrics.rank: "@rank"

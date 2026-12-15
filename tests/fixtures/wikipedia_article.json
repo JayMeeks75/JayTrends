@@ -1,0 +1,4 @@
+{"items": [
+  {"project": "en.wikipedia", "article": "Thanksgiving", "granularity": "daily", "timestamp": "2026112400", "agent": "user", "views": 310000},
+  {"project": "en.wikipedia", "article": "Thanksgiving", "granularity": "daily", "timestamp": "2026112500", "agent": "user", "views": 812000}
+]}

@@ -1,0 +1,79 @@
+{
+ "results": [
+  {
+   "id": "https://openalex.org/W1797125039",
+   "doi": "https://doi.org/10.20546/ijcmas",
+   "display_name": "International Journal of Current Microbiology and Applied Sciences",
+   "publication_date": "2026-11-14",
+   "language": "en",
+   "cited_by_count": 2055,
+   "primary_location": {
+    "id": "doi:10.20546/ijcmas",
+    "doi": "https://doi.org/10.20546/ijcmas",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.20546/ijcmas",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S2765017008",
+     "display_name": "International Journal of Current Microbiology and Applied Sciences",
+     "issn_l": "2319-7692",
+     "issn": [
+      "2319-7692",
+      "2319-7706"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": true,
+     "listed_in": [
+      "cwts-core"
+     ],
+     "host_organization": "https://openalex.org/P4322614448",
+     "host_organization_name": "Excellent Publishers",
+     "host_organization_lineage": [
+      "https://openalex.org/P4322614448"
+     ],
+     "host_organization_lineage_names": [
+      "Excellent Publishers"
+     ],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": null,
+    "raw_type": "journal"
+   },
+   "primary_topic": {
+    "id": "https://openalex.org/T12115",
+    "display_name": "Genetic and Environmental Crop Studies",
+    "score": 0.7261000275611877,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1110",
+     "display_name": "Plant Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/11",
+     "display_name": "Agricultural and Biological Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/1",
+     "display_name": "Life Sciences"
+    }
+   },
+   "abstract_inverted_index": {
+    "Large": [
+     0
+    ],
+    "models": [
+     1,
+     3
+    ],
+    "help": [
+     2
+    ]
+   }
+  }
+ ]
+}

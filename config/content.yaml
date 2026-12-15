@@ -1,0 +1,66 @@
+# config/content.yaml
+# Content drafts made from trends: `trend content` (and `run: content:` in settings.yaml).
+# Drafts land in data/content/<day>/ and in the dashboard's Content page (/content).
+# Nothing is published unless you approve it and run `trend content publish <id>`.
+
+enabled: true
+max_per_day: 3                 # trends that get content each day
+min_score: 40                  # trend score needed
+outlooks: [growing, accelerating]   # skip trends that are flat or cooling: content after the peak is wasted
+allow_provisional: false       # day-one (◌) trends are still rough; true to include them
+cooldown_days: 7               # no new content for a trend that had some in the last N days
+max_formats_per_trend: 2
+require_approval: true         # publish only drafts you approved
+blocked_topics:                # trends whose name or headlines contain these are skipped
+  - died
+  - dies
+  - death
+  - dead
+  - killed
+  - shooting
+  - stabbing
+  - crash
+  - murder
+  - suicide
+  - funeral
+  - lawsuit
+
+# The briefing gives every trend an angle; the angle picks the formats (first = most important).
+angle_formats:
+  search: [blog, youtube]
+  news: [thread, blog]
+  conversation: [thread]
+  policy: [blog, newsletter]
+  shopping: [blog, thread]
+  developer: [thread, blog]
+  research: [blog, thread]
+  market: [newsletter, thread]
+  culture: [short, thread]
+  jobs: [blog, newsletter]
+  local: [thread]
+prefer_performance: true       # after 3+ published posts per angle, put the best-performing format first
+
+formats:
+  thread:     { posts: [3, 5], max_chars: 300 }
+  blog:       { words: [600, 900] }
+  youtube:    { words: [2000, 3500], titles: 3 }
+  short:      { seconds: 45, words: [90, 140] }
+  newsletter: { words: [120, 180] }
+
+# Where `trend content publish <id>` sends each format. Keys go in .env (see .env.example).
+format_channels:
+  thread: [bluesky, mastodon]
+  blog: [wordpress]
+  newsletter: [discord]
+  youtube: []                  # script file only
+  short: []
+
+publish:
+  bluesky:   { enabled: false }                       # BLUESKY_HANDLE, BLUESKY_APP_PASSWORD
+  mastodon:  { enabled: false, visibility: public }   # MASTODON_URL, MASTODON_TOKEN
+  wordpress: { enabled: false, status: draft }        # WP_URL, WP_USER, WP_APP_PASSWORD (posts go in as drafts)
+  discord:   { enabled: false }                       # DISCORD_WEBHOOK_URL (same as alerts)
+
+llm:
+  temperature: 0.5
+  max_tokens: { thread: 700, blog: 1600, youtube: 5200, short: 400, newsletter: 450 }

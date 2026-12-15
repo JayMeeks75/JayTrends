@@ -1,0 +1,34 @@
+{
+ "header": {
+  "type": "esummary",
+  "version": "0.3"
+ },
+ "result": {
+  "uids": [
+   "43061281",
+   "42902760"
+  ],
+  "43061281": {
+   "uid": "43061281",
+   "title": "Modern cell-based assays for biomedical research: from conventional methods to AI-driven high content analysis.",
+   "source": "In Vitro Model",
+   "pubtype": [
+    "Journal Article",
+    "Review"
+   ],
+   "sortpubdate": "2026/11/18 00:00",
+   "epubdate": "2026 Nov 18"
+  },
+  "42902760": {
+   "uid": "42902760",
+   "title": "From bench to farm: leveraging Drosophila as a model insect for agricultural pest management.",
+   "source": "Fly (Austin)",
+   "pubtype": [
+    "Journal Article",
+    "Review"
+   ],
+   "sortpubdate": "2027/12/01 00:00",
+   "epubdate": "2026 Oct 21"
+  }
+ }
+}

@@ -1,0 +1,36 @@
+# config/sources/reviews.yaml
+# Reviews of apps you care about: complaints or praise that spike = something changed.
+# Add one entry (or one iterate value) per app. Find an app id in its App Store URL (.../id123456789).
+
+# App Store customer reviews, newest first (public JSON feed, no key)
+- id: appstore_reviews
+  type: json_api
+  enabled: false                       # add your app ids below, then enable
+  tier: FEED
+  schedule: "every 6h"
+  rate_limit: { per_second: 1 }
+  url: "https://itunes.apple.com/us/rss/customerreviews/page=1/id={item}/sortby=mostrecent/json"
+  lang: en
+  weight: 0.5
+  params:
+    iterate: ["310633997", "389801252"]          # examples: WhatsApp, Instagram
+    items_path: "$.feed.entry"
+    mapping:
+      native_id: "$.id.label"
+      title: "$.title.label"
+      text: "$.content.label"
+      metrics.score: "$.im:rating.label"
+
+# Trustpilot (SCRAPE - their terms restrict automated collection; keep off)
+- id: trustpilot_company
+  type: scrape
+  enabled: false
+  tier: SCRAPE
+  schedule: "daily 15:30"
+  rate_limit: { per_minute: 1 }
+  url: https://www.trustpilot.com/review/example.com
+  params:
+    item: "article"
+    title: "h2"
+    text: "p"
+    max_items: 20

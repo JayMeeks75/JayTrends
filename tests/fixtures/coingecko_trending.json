@@ -1,0 +1,72 @@
+{
+ "coins": [
+  {
+   "item": {
+    "id": "portal-2",
+    "coin_id": 35436,
+    "name": "Portal",
+    "symbol": "PORTAL",
+    "market_cap_rank": 502,
+    "thumb": "https://coin-images.coingecko.com/coins/images/35436/standard/portal.jpeg?1708590254",
+    "small": "https://coin-images.coingecko.com/coins/images/35436/small/portal.jpeg?1708590254",
+    "large": "https://coin-images.coingecko.com/coins/images/35436/large/portal.jpeg?1708590254",
+    "slug": "portal",
+    "price_btc": 6.539820883556947e-07,
+    "score": 0,
+    "data": {
+     "price_change_percentage_24h": {
+      "usd": 216.27
+     }
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "bitcoin",
+    "coin_id": 1,
+    "name": "Bitcoin",
+    "symbol": "BTC",
+    "market_cap_rank": 1,
+    "thumb": "https://coin-images.coingecko.com/coins/images/1/standard/bitcoin.png?1696501400",
+    "small": "https://coin-images.coingecko.com/coins/images/1/small/bitcoin.png?1696501400",
+    "large": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
+    "slug": "bitcoin",
+    "price_btc": 0.9999518527894569,
+    "score": 1,
+    "data": {
+     "price_change_percentage_24h": {
+      "usd": -3.5
+     }
+    }
+   }
+  }
+ ],
+ "nfts": [
+  {
+   "id": "ordinal-maxi-biz-omb",
+   "name": "Ordinal Maxi Biz (OMB)",
+   "symbol": "OMB",
+   "thumb": "https://coin-images.coingecko.com/nft_contracts/images/3256/standard/ordinal-maxi-biz-omb.jpg?1707289925",
+   "nft_contract_id": 3256,
+   "native_currency_symbol": "btc",
+   "floor_price_in_native_currency": 0.0175,
+   "floor_price_24h_percentage_change": 3.11180681057578,
+   "data": {
+    "floor_price": "0.018 BTC",
+    "floor_price_in_usd_24h_percentage_change": "3.11180681057578",
+    "h24_volume": "0.34 BTC",
+    "h24_average_sale_price": "0.11 BTC",
+    "sparkline": "https://data.coingecko.com/nft/3256/sparkline.svg",
+    "content": null
+   }
+  }
+ ],
+ "categories": [
+  {
+   "id": 20746,
+   "name": "Quantum-Resistant",
+   "slug": "quantum-resistant",
+   "market_cap_1h_change": 2.584945226686285
+  }
+ ]
+}

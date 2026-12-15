@@ -1,0 +1,175 @@
+# config/sources/developer.yaml
+# GitHub, npm, PyPI, crates, Docker Hub, Hugging Face
+# Category defaults to "developer" (this file's name).
+
+- id: github_new_repos
+  type: github
+  title_is_term: true
+  tier: FREE-API
+  schedule: "every 1h"
+  auth_env: [GITHUB_TOKEN]
+  rate_limit: { per_minute: 25 }       # search API: 30/min with a token
+  params:
+    created_within_days: 7
+    min_stars: 20
+    per_page: 100
+    pages: 3
+
+# ---------------- package registries: download counts for config/watchlists.yaml lists ----------------
+
+- id: npm_downloads
+  type: package_registry
+  title_is_term: true
+  dedupe: id
+  tier: FREE-API
+  schedule: "daily 08:00"
+  rate_limit: { per_second: 5 }
+  weight: 0.5
+  params:
+    registry: npm
+    packages_from: npm_packages
+
+- id: pypi_downloads
+  type: package_registry
+  title_is_term: true
+  dedupe: id
+  tier: FREE-API
+  schedule: "daily 08:15"
+  rate_limit: { per_minute: 5, burst: 1 }   # pypistats.org is a small free service and answers bursts with 429
+  weight: 0.5
+  params:
+    registry: pypi
+    packages_from: pypi_packages
+
+- id: crates_downloads
+  type: package_registry
+  title_is_term: true
+  dedupe: id
+  tier: FREE-API
+  schedule: "daily 08:30"
+  rate_limit: { per_second: 1 }        # crates.io crawler policy: max 1 request/second
+  weight: 0.5
+  params:
+    registry: crates
+    packages_from: crates
+
+- id: docker_pulls
+  type: package_registry
+  title_is_term: true
+  dedupe: id
+  tier: FREE-API
+  schedule: "daily 08:45"
+  rate_limit: { per_second: 1 }
+  weight: 0.5
+  params:
+    registry: docker
+    packages_from: docker_images
+
+# crates.io front page: most downloaded recently + brand-new crates
+- id: crates_most_downloaded
+  type: json_api
+  title_is_term: true
+  dedupe: id
+  tier: FREE-API
+  schedule: "daily 08:30"
+  rate_limit: { per_second: 1 }
+  weight: 0.5
+  url: https://crates.io/api/v1/summary
+  params:
+    items_path: "$.most_recently_downloaded"
+    id_per: day
+    url_template: "https://crates.io/crates/{id}"
+    mapping:
+      native_id: "$.id"
+      title: "$.name"
+      text: "$.description"
+      metrics.downloads: "$.recent_downloads"
+      metrics.rank: "@rank"
+
+- id: crates_new
+  type: json_api
+  title_is_term: true
+  tier: FREE-API
+  schedule: "every 6h"
+  rate_limit: { per_second: 1 }
+  weight: 0.5
+  url: https://crates.io/api/v1/summary
+  params:
+    items_path: "$.new_crates"
+    url_template: "https://crates.io/crates/{id}"
+    mapping:
+      native_id: "$.id"
+      title: "$.name"
+      text: "$.description"
+      published_at: "$.created_at"
+
+# ---------------- AI models / datasets / demos ----------------
+- id: huggingface_trending
+  type: huggingface
+  title_is_term: true
+  dedupe: id
+  tier: FREE-API
+  schedule: "every 6h"
+  rate_limit: { per_minute: 30 }
+  params:
+    kinds: [models, spaces, datasets]
+    limit: 30
+
+# ---------------- developer communities ----------------
+- id: devto_top
+  type: json_api
+  tier: FREE-API
+  schedule: "every 6h"
+  rate_limit: { per_second: 1 }
+  url: https://dev.to/api/articles
+  lang: en
+  weight: 0.7
+  params:
+    query: { top: 1, per_page: 50 }
+    mapping:
+      native_id: "$.id"
+      title: "$.title"
+      text: "$.description"
+      url: "$.url"
+      published_at: "$.published_at"
+      metrics.score: "$.public_reactions_count"
+      metrics.comments: "$.comments_count"
+
+- id: lobsters_hottest
+  type: json_api
+  tier: FEED
+  schedule: "every 1h"
+  rate_limit: { per_second: 1 }
+  url: https://lobste.rs/hottest.json
+  lang: en
+  weight: 0.7
+  params:
+    mapping:
+      native_id: "$.short_id"
+      title: "$.title"
+      url: "$.url"
+      text: "$.description_plain"
+      published_at: "$.created_at"
+      metrics.score: "$.score"
+      metrics.comments: "$.comment_count"
+
+- id: stackoverflow_hot
+  type: json_api
+  tier: FREE-API
+  schedule: "every 3h"
+  rate_limit: { per_second: 1 }        # 300 requests/day without a key, 10,000 with STACKEXCHANGE_KEY
+  url: https://api.stackexchange.com/2.3/questions
+  lang: en
+  weight: 0.5
+  params:
+    query: { order: desc, sort: hot, site: stackoverflow, pagesize: 50, key: "${STACKEXCHANGE_KEY}" }
+    items_path: "$.items"
+    mapping:
+      native_id: "$.question_id"
+      title: "$.title"
+      text: "$.tags"
+      url: "$.link"
+      published_at: "$.creation_date"
+      metrics.score: "$.score"
+      metrics.views: "$.view_count"
+      metrics.comments: "$.answer_count"

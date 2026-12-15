@@ -1,0 +1,45 @@
+# config/sources/local_events.yaml
+# Events and weather that drive local demand.
+
+# US National Weather Service active alerts (no key; NWS requires a User-Agent with contact,
+# which comes from CONTACT_EMAIL). Storms, heat, floods -> generators, heaters, travel...
+- id: nws_alerts
+  type: json_api
+  tier: FREE-API
+  dedupe: id
+  schedule: "every 1h"
+  rate_limit: { per_second: 1 }
+  url: https://api.weather.gov/alerts/active
+  region: US
+  lang: en
+  weight: 0.5
+  params:
+    query: { status: actual, message_type: alert, severity: "Extreme,Severe" }
+    items_path: "$.features"
+    max_items: 200
+    mapping:
+      native_id: "$.id"
+      title: "$.properties.event"
+      text: "$.properties.headline"
+      url: "$.id"
+      published_at: "$.properties.sent"
+
+# Ticketmaster: newly announced events (free key: developer.ticketmaster.com)
+- id: ticketmaster_new
+  type: json_api
+  tier: FREE-API
+  schedule: "daily 13:30"
+  auth_env: [TICKETMASTER_API_KEY]
+  rate_limit: { per_second: 2 }        # 5,000/day
+  url: https://app.ticketmaster.com/discovery/v2/events.json
+  region: US
+  lang: en
+  params:
+    query: { apikey: "${TICKETMASTER_API_KEY}", countryCode: US, sort: "onSaleStartDate,desc", size: 200 }
+    items_path: "$._embedded.events"
+    mapping:
+      native_id: "$.id"
+      title: "$.name"
+      text: "$.classifications[0].genre.name"
+      url: "$.url"
+      published_at: "$.sales.public.startDateTime"

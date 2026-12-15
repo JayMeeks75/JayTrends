@@ -1,0 +1,59 @@
+# docker-compose.yml
+# Optional: run Uncle Jay Knows + a local LLM (Ollama) in containers instead of on your PC.
+# Not needed for Phase 1-2 (`trend run` works fine natively). Useful on an always-on box
+# (home server, NAS, cheap VPS) so collection doesn't stop when your PC sleeps.
+#
+#   docker compose up -d                       # start everything in the background
+#   docker compose exec ollama ollama pull llama3.1:8b    # once: download the summary model
+#   docker compose logs -f agent               # watch it work
+#   docker compose run --rm agent trend backfill --days 30
+#   docker compose down                        # stop
+#
+# Reports:  ./data/reports/   API: http://localhost:8000/docs
+# Your .env and config/ are mounted read-only; data/ is shared with the host.
+#
+# Phase 3 (only if the free phase outgrows DuckDB): add Postgres/Timescale and a queue
+# below; the code keeps DuckDB until then.
+
+services:
+  agent:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        WORKDIR /app
+        ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+        COPY pyproject.toml README.md ./
+        COPY trending_agent ./trending_agent
+        COPY scripts ./scripts
+        RUN pip install -e ".[sources,api]" && python -m spacy download en_core_web_sm
+        CMD ["trend", "run", "--serve"]
+    container_name: trending-agent
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      API_HOST: 0.0.0.0
+      TZ: America/New_York
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"          # API only reachable from this machine
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: trending-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+    # GPU (NVIDIA): uncomment
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+volumes:
+  ollama:

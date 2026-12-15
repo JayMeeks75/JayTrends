@@ -1,0 +1,53 @@
+# config/sources/government.yaml
+# Regulation, legislation, recalls. US first; add others the same way.
+
+# Federal Register: new rules, proposed rules, notices, presidential documents (no key)
+- id: federal_register
+  type: gov
+  tier: FREE-API
+  schedule: "every 6h"
+  rate_limit: { per_second: 1 }
+  weight: 0.7
+  params:
+    provider: federal_register
+    types: [RULE, PRORULE, NOTICE, PRESDOCU]
+    per_page: 100
+
+# FDA recalls: food, drugs, devices (no key; DATA_GOV_API_KEY raises the limit)
+- id: fda_recalls
+  type: gov
+  tier: FREE-API
+  dedupe: id                           # recalls share one FDA search page link
+  schedule: "daily 11:00"
+  rate_limit: { per_second: 1 }
+  weight: 0.7
+  params:
+    provider: openfda
+    products: [food, drug, device]
+    days: 14
+    limit: 100
+
+# Congress.gov: bills with the latest actions (free key from api.data.gov works)
+- id: congress_bills
+  type: gov
+  tier: FREE-API
+  schedule: "every 6h"
+  auth_env: [DATA_GOV_API_KEY]
+  rate_limit: { per_second: 1 }
+  weight: 0.7
+  params:
+    provider: congress
+    limit: 100
+
+# EU legislation (EUR-Lex recent acts, RSS)
+- id: eurlex_recent
+  type: rss
+  tier: FEED
+  schedule: "daily 12:30"
+  rate_limit: { per_second: 1 }
+  region: EU
+  lang: en
+  weight: 0.6
+  params:
+    feeds:
+      - { name: eurlex_oj_l, url: "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=222", lang: en, region: EU }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:slash="http://purl.org/rss/1.0/modules/slash/">
+<channel>
+  <title>Sample Tech News</title>
+  <language>en-us</language>
+  <item>
+    <title>Chipmaker unveils 2nm &amp; AI accelerator</title>
+    <link>https://news.example.com/chips/2nm?utm_source=rss&amp;utm_medium=feed</link>
+    <guid isPermaLink="false">sample-1</guid>
+    <pubDate>{NOW}</pubDate>
+    <description>&lt;p&gt;The new &lt;b&gt;accelerator&lt;/b&gt; ships next year.&lt;/p&gt;</description>
+    <slash:comments>42</slash:comments>
+  </item>
+  <item>
+    <title>Old story</title>
+    <link>https://news.example.com/old</link>
+    <guid>sample-old</guid>
+    <pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate>
+  </item>
+</channel>
+</rss>

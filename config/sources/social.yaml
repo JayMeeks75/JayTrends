@@ -1,0 +1,136 @@
+# config/sources/social.yaml
+# Reddit, HN, Bluesky, Mastodon, YouTube, Twitch ...
+# Category defaults to "social" (this file's name).
+# Reddit's free tier allows ~100 requests/minute per app; all reddit_* entries share it.
+
+- id: reddit_tech
+  type: reddit
+  tier: FREE-API
+  schedule: "every 30m"
+  auth_env: [REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, REDDIT_USER_AGENT]
+  rate_limit: { per_minute: 30 }
+  params:
+    subreddits: [technology, programming, gadgets, artificial, MachineLearning, LocalLLaMA,
+                 webdev, Python, selfhosted, homelab, hardware, buildapc, Android, apple]
+    listing: rising
+    limit: 100
+
+- id: reddit_business
+  type: reddit
+  tier: FREE-API
+  schedule: "every 30m"
+  auth_env: [REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, REDDIT_USER_AGENT]
+  rate_limit: { per_minute: 30 }
+  params:
+    subreddits: [business, Entrepreneur, smallbusiness, ecommerce, sidehustle, startups,
+                 stocks, investing, wallstreetbets, CryptoCurrency, personalfinance]
+    listing: rising
+    limit: 100
+
+- id: reddit_culture
+  type: reddit
+  tier: FREE-API
+  schedule: "every 30m"
+  auth_env: [REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, REDDIT_USER_AGENT]
+  rate_limit: { per_minute: 30 }
+  params:
+    subreddits: [popular, todayilearned, movies, television, Music, gaming, Games,
+                 books, food, BuyItForLife, HomeImprovement, DIY, fitness]
+    listing: hot
+    limit: 100
+
+- id: reddit_news
+  type: reddit
+  tier: FREE-API
+  schedule: "every 30m"
+  auth_env: [REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, REDDIT_USER_AGENT]
+  rate_limit: { per_minute: 30 }
+  params:
+    subreddits: [news, worldnews, science, space, environment, energy]
+    listing: rising
+    limit: 100
+
+- id: hackernews_top
+  type: hackernews
+  tier: FREE-API
+  schedule: "every 15m"
+  rate_limit: { per_second: 10 }
+  lang: en
+  params:
+    lists: [topstories, newstories]
+    limit: 100
+    min_score: 0
+    workers: 8
+
+# Bluesky public post stream: samples live posts for sample_seconds each run (no key).
+# Needs the websockets package (installed by `pip install -e .`).
+- id: bluesky_firehose
+  type: bluesky_firehose
+  tier: FREE-API
+  schedule: "every 30m"
+  timeout: 30
+  params:
+    sample_seconds: 60             # ~1,200 English posts per run
+    langs: [en]                    # [] = every language
+    max_posts: 3000
+    min_chars: 20
+    max_per_author: 2              # bots post constantly
+    max_hashtags: 5                # 6+ hashtags = shop/promo spam
+
+# Bluesky's own trending topics (public API, no key)
+- id: bluesky_trends
+  type: bluesky_trends
+  tier: FREE-API
+  dedupe: id                       # same topic next hour = new observation
+  schedule: "every 1h"
+  params:
+    limit: 25
+
+# YouTube most popular videos (free key: YOUTUBE_API_KEY). 1 quota unit per region per run.
+- id: youtube_popular
+  type: youtube
+  tier: FREE-API
+  dedupe: id
+  schedule: "every 3h"
+  auth_env: [YOUTUBE_API_KEY]
+  region: US
+  params:
+    regions: [US, GB, CA, IN]
+    max_results: 50
+
+# Mastodon trending hashtags, links and posts per instance (no key)
+- id: mastodon_trends
+  type: mastodon
+  tier: FREE-API
+  dedupe: id
+  schedule: "every 1h"
+  rate_limit: { per_second: 2 }
+  params:
+    instances: [mastodon.social, fosstodon.org, mastodon.online]
+    kinds: [tags, links, statuses]
+    limit: 20
+
+# Twitch top games by live viewers (free app: dev.twitch.tv/console/apps)
+- id: twitch_top
+  type: twitch
+  tier: FREE-API
+  title_is_term: true
+  dedupe: id
+  schedule: "every 1h"
+  auth_env: [TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET]
+  rate_limit: { per_minute: 60 }
+  params:
+    games: 50
+    streams_pages: 3
+
+# Public Telegram channels. Needs telethon + a one-time login:
+#   python -m trending_agent.collectors.telegram login
+- id: telegram_channels
+  type: telegram
+  enabled: false
+  tier: FREE-API
+  schedule: "every 30m"
+  auth_env: [TELEGRAM_API_ID, TELEGRAM_API_HASH]
+  params:
+    channels: [bbcbreaking, cnnbrk, durov]
+    per_channel: 50

@@ -1,0 +1,22 @@
+{
+ "header": {
+  "type": "esearch",
+  "version": "0.3"
+ },
+ "esearchresult": {
+  "count": "1328490",
+  "retmax": "2",
+  "retstart": "0",
+  "idlist": [
+   "43061281",
+   "42902760"
+  ],
+  "translationset": [
+   {
+    "from": "ai",
+    "to": "\"antagonists and inhibitors\"[Subheading] OR (\"antagonists\"[All Fields] AND \"inhibitors\"[All Fields]) OR \"antagonists and inhibitors\"[All Fields] OR \"ai\"[All Fields]"
+   }
+  ],
+  "querytranslation": "\"antagonists and inhibitors\"[MeSH Subheading] OR (\"antagonists\"[All Fields] AND \"inhibitors\"[All Fields]) OR \"antagonists and inhibitors\"[All Fields] OR \"ai\"[All Fields]"
+ }
+}

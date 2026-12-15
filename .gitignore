@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/raw/*
+data/db/*
+data/reports/*
+data/logs/*
+!data/**/.gitkeep
+venv/
+.env.*
+!.env.example
+*.bak
+data/backups/
+_audit_snapshot.tgz
+*.zip

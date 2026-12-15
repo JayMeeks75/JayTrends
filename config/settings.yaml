@@ -1,0 +1,89 @@
+# config/settings.yaml
+# Global settings: paths, schedule defaults, thresholds.
+# Anything left out falls back to the defaults in trending_agent/core/config.py.
+# Relative paths are relative to the project root (P:\TrenD-BoT).
+
+log_level: INFO               # console: DEBUG | INFO | WARNING (the log file always gets DEBUG)
+timezone: America/New_York    # for schedules and report dates; data is stored in UTC
+default_schedule: "every 1h"  # used by sources with no schedule
+raw_retention_days: 90        # data/raw files older than this are deleted
+top_n: 25                     # trends in the daily report
+min_trends: 10                # always show at least this many: runner-ups (◇) fill the gap on quiet days
+report_min_score: 15          # leave out re-scored trends that have died down below this score
+
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  db_path: data/db/trending.duckdb
+  state_db: data/db/state.sqlite
+  reports_dir: data/reports
+  logs_dir: data/logs
+
+http:
+  timeout: 20                 # seconds per request
+  max_retries: 3              # on network errors, 429 and 5xx
+  backoff_base: 1.5           # wait 1, 1.5, 2.25 ... seconds between retries
+  rate_limit_wait: 10         # after a 429 with no Retry-After: wait 10, 20, 40 ... seconds instead
+  user_agent: trending-agent/0.1   # CONTACT_EMAIL from .env is appended automatically
+
+collect:
+  workers: 4                  # sources fetched at the same time (each keeps its own rate limit)
+  dedupe_days: 3              # history loaded to catch repeats across runs
+  save_raw: true              # keep raw signals in data/raw for re-processing
+  extract: true               # extract terms and update term counts after storing
+  geo: true                   # tag items from global sources with the one country their title names
+  sentiment: false            # add a -1..+1 mood score per English item (pip install vaderSentiment for better results)
+
+run:                          # `trend run` (the scheduler). Sources use their own `schedule:`.
+  detect: "every 1h"          # re-score trends
+  report: "daily 07:00"       # write data/reports/YYYY-MM-DD.md + .html (local time, see timezone)
+  content: "daily 07:15"      # draft content from the best trends (config/content.yaml); "" to turn off
+  content_metrics: "daily 06:30"   # likes / reposts for published posts (Bluesky, Mastodon)
+  html_report: true
+  retention: "daily 03:30"    # delete old raw files / rows (see retention below); "" to turn off
+  backup: "daily 03:45"       # zip the database to backup.dir; "" to turn off
+  run_on_start: true          # collect every interval source right away instead of waiting
+  stagger_seconds: 5          # gap between those first runs
+
+clustering:                   # fold trends that are the same story into one entry
+  enabled: true
+  method: auto                # auto (average linkage) | hdbscan (needs pip install -e ".[ml]")
+  embedder: auto              # auto: sentence-transformers if installed, else built-in text hashing
+  co_mention: 0.5             # one trend's name in 50%+ of the other's items = same story
+  max_group: 6
+
+llm:                          # one-line summaries per trend (local Ollama by default; see .env)
+  enabled: true               # if Ollama isn't running, a plain summary is used instead
+  provider: ollama            # ollama | openai (any OpenAI-compatible server: LLM_API_URL)
+  fallback_model: true        # OLLAMA_MODEL not pulled? use the closest model you do have (logged once)
+  timeout: 120
+  max_trends: 25              # trends summarized per run
+  refresh_hours: 12           # re-summarize a trend after this long, or when its evidence changes
+  briefing: true              # analyst briefing in the daily report (what / why now / angle / watch next)
+  briefing_trends: 10         # trends covered by the briefing (one LLM call each, cached per day)
+
+retention:                    # `trend cleanup`, and nightly by `trend run`
+  signals_days: 180           # individual items; daily term counts and trends are kept forever
+  hourly_days: 60             # hourly term counts
+  runs_days: 180              # source run history
+  log_days: 30                # rotated log files
+
+backup:                       # `trend backup`, and nightly by `trend run`
+  dir: data/backups           # point at another drive or a OneDrive/Google Drive folder for real safety
+  keep: 14                    # newest backups kept
+
+alerts:                       # Discord / Slack / email (see .env); `trend alerts --test` to check
+  enabled: true               # thresholds: alert_score and alert_watchlist_z under thresholds below
+  trends: true                # a trend scores >= thresholds.alert_score
+  watchlist: true             # a watchlist term spikes (z >= thresholds.alert_watchlist_z)
+  source_problems: true       # ... or a source starts failing / goes stale
+  cooldown_hours: 24          # don't repeat the same alert within this time
+  max_per_run: 10
+
+thresholds:
+  z_min: 3.0                  # spike: robust z-score at or above this
+  min_count: 5                # ignore terms with fewer mentions in a bucket
+  new_term_min_sources: 3     # brand-new term must appear in this many sources within 24h
+  baseline_buckets: 28        # history length for the baseline
+  alert_score: 80             # Discord alert when a trend scores at or above this
+  alert_watchlist_z: 4.0      # alert when a watchlist term spikes this hard

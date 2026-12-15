@@ -1,0 +1,47 @@
+{
+ "messages": [
+  {
+   "status": "ok",
+   "category": "all",
+   "interval": "2026-11-26:2026-11-27",
+   "cursor": 0,
+   "count": 30,
+   "count_new_papers": "410",
+   "total": "2"
+  }
+ ],
+ "collection": [
+  {
+   "title": "Direction of ESCRT-III-dependent membrane bending emerges from bilayer asymmetry",
+   "authors": "Tran, J.; Roux, A.",
+   "author_corresponding": "Aurelien Roux",
+   "author_corresponding_institution": "University of Geneva",
+   "doi": "10.64898/2026.07.23.740341",
+   "date": "2026-11-26",
+   "version": "2",
+   "type": "new results",
+   "license": "cc_by_nc_nd",
+   "category": "biophysics",
+   "jatsxml": "https://www.biorxiv.org/content/early/2026/11/26/2026.07.23.740341.source.xml",
+   "abstract": "ESCRT-III is the cell's principal machinery for reverse-topology membrane scission, cutting necks from within. Yet purified ESCRT-III predominantly assembles on the outside of membranes and bends them",
+   "published": "NA",
+   "server": "bioRxiv"
+  },
+  {
+   "title": "Dynamic gene-body chromatin accessibility is associated with a stage-dependent transcriptional upregulation during germination of fission yeast spores",
+   "authors": "Shogaki, Y.; Tsuyuzaki, H.; Aonuma, R.; Sakanashi, C.; Hosokawa, M.; Takeyama, H.; Kakui, Y.; Sato, M.",
+   "author_corresponding": "Masamitsu Sato",
+   "author_corresponding_institution": "Waseda University",
+   "doi": "10.64898/2026.11.24.769058",
+   "date": "2026-11-26",
+   "version": "1",
+   "type": "new results",
+   "license": "cc_by_nc",
+   "category": "cell biology",
+   "jatsxml": "https://www.biorxiv.org/content/early/2026/11/26/2026.11.24.769058.source.xml",
+   "abstract": "Variations in the expression of histone genes influence the process of breaking dormancy in fission yeast spore cells. Since histones play a crucial role in chromatin organization, alterations in thei",
+   "published": "NA",
+   "server": "bioRxiv"
+  }
+ ]
+}
